@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+.Toastify__toast {
+  color: #651b4d !important;
+  font-weight: 600;
+}
