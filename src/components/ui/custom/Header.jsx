@@ -6,7 +6,8 @@ const Header = () => {
   const activeClass = " bg-linear-to-r from-[#651b4d] to-[#ce1891] text-transparent bg-clip-text font-semibold  border-b-2 border-[#ce1891]"; 
 
   return (
-    <div className="p-3 shadow-[0_0_15px_#d391b0] flex justify-between items-center px-5 bg-[#fae5e5]">
+    // fixed top-0 left-0 w-full z-50 for fixed header
+    <div className=" p-3 shadow-[0_0_15px_#d391b0] flex justify-between items-center px-5 bg-[#fae5e5]">
 
       <NavLink to="/">
         <img src="/head-logo.png" alt="Tripmind Logo" />

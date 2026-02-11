@@ -23,17 +23,26 @@ import {
 import { FcGoogle } from "react-icons/fc";
 import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
+import { doc, setDoc } from "firebase/firestore";
+import { db } from "@/service/FirebaseConfig";
+import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 function CreateTrip() {
-  const [errors, setErrors] = useState({ name: "", email: "", password: "", terms: "" });
-const [showPassword, setShowPassword] = useState(false);
-const [agreeTerms, setAgreeTerms] = useState(false);
+  const [errors, setErrors] = useState({
+    name: "",
+    email: "",
+    password: "",
+    terms: "",
+  });
+  const [showPassword, setShowPassword] = useState(false);
+  const [agreeTerms, setAgreeTerms] = useState(false);
   //to save selected options
   const [formData, setFormData] = useState({});
   //for google input
   const [openDialog, setOpenDialog] = useState(false);
+  const [loading, setLoading] = useState(false);
   // auth states
-  const [authMode, setAuthMode] = useState("google"); 
+  const [authMode, setAuthMode] = useState("google");
   const [authData, setAuthData] = useState({
     name: "",
     email: "",
@@ -106,6 +115,7 @@ const [agreeTerms, setAgreeTerms] = useState(false);
       setOpenDialog(true);
       return;
     }
+    setLoading(true);
     // AI PROMPT
     const FINAL_PROMPT = AI_PROMPT.replace("{location}", formData?.location)
       .replace("{totalDays}", formData?.NoOfDays)
@@ -118,6 +128,8 @@ const [agreeTerms, setAgreeTerms] = useState(false);
     try {
       const result = await chatSession.sendMessage(FINAL_PROMPT);
       console.log(result.response.text());
+      setLoading(false);
+      SaveAiTrip(result.response.text());
     } catch (err) {
       console.error("Gemini error:", err);
       // Check if it's a quota error
@@ -151,31 +163,51 @@ const [agreeTerms, setAgreeTerms] = useState(false);
         OnGenerateTrip();
       });
   };
-// handleSubmit function 
-const handleSubmit = () => {
-  let valid = true;
-  const newErrors = { name: "", email: "", password: "", terms: "" };
+  // handleSubmit function
+  const handleSubmit = () => {
+    let valid = true;
+    const newErrors = { name: "", email: "", password: "", terms: "" };
 
-  if (authMode === "signup" && !authData.name) {
-    newErrors.name = "Name is required.";
-    valid = false;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authData.email)) {
-    newErrors.email = "Enter a valid email address.";
-    valid = false;
-  }
-  if (!/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/.test(authData.password)) {
-    newErrors.password = "Password must be 8+ chars, include number, letter & special char.";
-    valid = false;
-  }
-  if (!agreeTerms) {
-    newErrors.terms = "You must agree to the terms & privacy policy.";
-    valid = false;
-  }
+    if (authMode === "signup" && !authData.name) {
+      newErrors.name = "Name is required.";
+      valid = false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authData.email)) {
+      newErrors.email = "Enter a valid email address.";
+      valid = false;
+    }
+    if (
+      !/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/.test(
+        authData.password,
+      )
+    ) {
+      newErrors.password =
+        "Password must be 8+ chars, include number, letter & special char.";
+      valid = false;
+    }
+    if (!agreeTerms) {
+      newErrors.terms = "You must agree to the terms & privacy policy.";
+      valid = false;
+    }
 
-  setErrors(newErrors);
-  if (valid) handleEmailAuth();
-};
+    setErrors(newErrors);
+    if (valid) handleEmailAuth();
+  };
+  //save aitrip to db
+  const SaveAiTrip = async (TripData) => {
+    setLoading(true);
+    const User = JSON.parse(localStorage.getItem("user"));
+    const docId = Date.now().toString();
+    await setDoc(doc(db, "Ai-Trips", docId), {
+      userSelection: formData,
+      TripData:JSON.parse(TripData),
+      userEmial: User?.email,
+      id: docId,
+      createdAt: new Date(),
+    });
+    setLoading(false);
+    toast("Trip generated and saved successfully! ✨");
+  };
 
   return (
     <div className="sm:px-10 md:px-32 lg:px-56 xl:px-72 px-5 mt-10 text-[#651b4d]">
@@ -258,131 +290,145 @@ const handleSubmit = () => {
 
       <div className="my-10 justify-end flex">
         <Button
+          disabled={loading}
           onClick={OnGenerateTrip}
           className="bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0]"
         >
-          Generate Trip
+          {loading ? (
+            <AiOutlineLoading3Quarters className="w-7 h-7 animate-spin" />
+          ) : (
+            "Generate Trip"
+          )}
         </Button>
       </div>
 
       {/* google dialog for login */}
-<Dialog open={openDialog} onOpenChange={setOpenDialog}>
-  <DialogContent className="bg-white rounded-lg  p-10 w-full accent-[#651b4d] sm:w-[400px] border-2 border-[#651b4d]  font-semibold hover:shadow-[0_0_15px_#d391b0]">
-    <DialogHeader>
-      <img className="w-55 h-16 " src="/head-logo.png" />
-      <DialogTitle className="font-bold text-lg bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">
-        Generates Your trips with Tripmind
-      </DialogTitle>
+      <Dialog open={openDialog} onOpenChange={setOpenDialog}>
+        <DialogContent className="bg-white rounded-lg  p-10 w-full accent-[#651b4d] sm:w-[400px] border-2 border-[#651b4d]  font-semibold hover:shadow-[0_0_15px_#d391b0]">
+          <DialogHeader>
+            <img className="w-55 h-16 " src="/head-logo.png" />
+            <DialogTitle className="font-bold text-lg bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">
+              Generates Your trips with Tripmind
+            </DialogTitle>
 
-      {/* toggle buttons */}
-      <div className="flex gap-2 mb-4 justify-center">
-        <Button className="w-full mt-2 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0]" onClick={() => setAuthMode("google")}>Google</Button>
-        <Button className="w-full mt-2 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0]" onClick={() => setAuthMode("login")}>Login</Button>
-        <Button className="w-full mt-2 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0]" onClick={() => setAuthMode("signup")}>Sign Up</Button>
-      </div>
-
-      <DialogDescription asChild>
-        <div className="text-[#651b4d] font-medium flex flex-col gap-2">
-          {authMode === "google" ? (
-            <>
-              <span className="text-center text-sm mt-2">
-                Sign In to Tripmind with Google Authentication securely to
-                generate your trips ✨
-              </span>
+            {/* toggle buttons */}
+            <div className="flex gap-2 mb-4 justify-center">
               <Button
-                onClick={login}
-                className="w-full mt-2 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0] animate__animated animate__heartBeat animate__infinite animate__slower"
+                className="w-full mt-2 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0]"
+                onClick={() => setAuthMode("google")}
               >
-                <FcGoogle /> Sign In with Google
+                Google
               </Button>
-            </>
-          ) : (
-            <>
-              {authMode === "signup" && (
-                <>
-                  <Input
-                    name="name"
-                    placeholder="Your Name"
-                    className="mt-2 text-[#651b4d]"
-                    onChange={handleAuthChange}
-                  />
-                  {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
-                </>
-              )}
-
-              <Input 
-                name="email"
-                placeholder="Email"
-                type="email"
-                className="mt-2 text-[#651b4d]"
-                onChange={handleAuthChange}
-              />
-              {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
-
-              <div className="relative">
-                <Input
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Password"
-                  className="mt-2 pr-10 text-[#651b4d]"
-                  onChange={handleAuthChange}
-                />
-                <span
-                  className="absolute right-3 top-1/2 -translate-y-1/3 cursor-pointer accent-[#651b4d] text-[#651b4d]"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? <FaEyeSlash /> : <FaEye />}
-                </span>
-              </div>
-              {errors.password && <p className="text-red-500 text-sm">{errors.password}</p>}
-
-              <div className="flex items-center gap-2 mt-1 text-sm text-[#651b4d]">
-                <input
-                  type="checkbox"
-                  checked={agreeTerms}
-                  onChange={(e) => setAgreeTerms(e.target.checked)}
-                  className="w-4 h-4 accent-[#651b4d]"/>
-                <span className="text-[#651b4d] mt-4 ">
-                  By continuing, I agree to the Terms of Use & Privacy Policy</span>
-              </div>
-              {errors.terms && <p className="text-red-500 text-sm">{errors.terms}</p>}
-
               <Button
-                onClick={handleSubmit}
-                className="w-full mt-4 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0] animate__animated animate__heartBeat animate__infinite animate__slower"
+                className="w-full mt-2 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0]"
+                onClick={() => setAuthMode("login")}
               >
-                {authMode === "signup" ? "Create Account" : "Login"}
+                Login
               </Button>
-            </>
-          )}
-             <DialogClose className="absolute top-3 right-3 cursor-pointer text-[#651b4d] hover:text-[#fa1fb1]" />
-        </div>
-      </DialogDescription>
-    </DialogHeader>
-  </DialogContent>
-</Dialog>
+              <Button
+                className="w-full mt-2 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0]"
+                onClick={() => setAuthMode("signup")}
+              >
+                Sign Up
+              </Button>
+            </div>
+
+            <DialogDescription asChild>
+              <div className="text-[#651b4d] font-medium flex flex-col gap-2">
+                {authMode === "google" ? (
+                  <>
+                    <span className="text-center text-sm mt-2">
+                      Sign In to Tripmind with Google Authentication securely to
+                      generate your trips ✨
+                    </span>
+                    <Button
+                      onClick={login}
+                      className="w-full mt-2 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0] animate__animated animate__heartBeat animate__infinite animate__slower"
+                    >
+                      <FcGoogle /> Sign In with Google
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    {authMode === "signup" && (
+                      <>
+                        <Input
+                          name="name"
+                          placeholder="Your Name"
+                          className="mt-2 text-[#651b4d]"
+                          onChange={handleAuthChange}
+                        />
+                        {errors.name && (
+                          <p className="text-red-500 text-sm">{errors.name}</p>
+                        )}
+                      </>
+                    )}
+
+                    <Input
+                      name="email"
+                      placeholder="Email"
+                      type="email"
+                      className="mt-2 text-[#651b4d]"
+                      onChange={handleAuthChange}
+                    />
+                    {errors.email && (
+                      <p className="text-red-500 text-sm">{errors.email}</p>
+                    )}
+
+                    <div className="relative">
+                      <Input
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Password"
+                        className="mt-2 pr-10 text-[#651b4d]"
+                        onChange={handleAuthChange}
+                      />
+                      <span
+                        className="absolute right-3 top-1/2 -translate-y-1/3 cursor-pointer accent-[#651b4d] text-[#651b4d]"
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        {showPassword ? <FaEyeSlash /> : <FaEye />}
+                      </span>
+                    </div>
+                    {errors.password && (
+                      <p className="text-red-500 text-sm">{errors.password}</p>
+                    )}
+
+                    <div className="flex items-center gap-2 mt-1 text-sm text-[#651b4d]">
+                      <input
+                        type="checkbox"
+                        checked={agreeTerms}
+                        onChange={(e) => setAgreeTerms(e.target.checked)}
+                        className="w-4 h-4 accent-[#651b4d]"
+                      />
+                      <span className="text-[#651b4d] mt-4 ">
+                        By continuing, I agree to the Terms of Use & Privacy
+                        Policy
+                      </span>
+                    </div>
+                    {errors.terms && (
+                      <p className="text-red-500 text-sm">{errors.terms}</p>
+                    )}
+
+                    <Button
+                      onClick={handleSubmit}
+                      className="w-full mt-4 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0] animate__animated animate__heartBeat animate__infinite animate__slower"
+                    >
+                      {authMode === "signup" ? "Create Account" : "Login"}
+                    </Button>
+                  </>
+                )}
+                <DialogClose className="absolute top-3 right-3 cursor-pointer text-[#651b4d] hover:text-[#fa1fb1]" />
+              </div>
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
 
 export default CreateTrip;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // import { Button } from "@/components/ui/button";
 // import { Input } from "@/components/ui/input";
@@ -433,7 +479,7 @@ export default CreateTrip;
 //   });
 //   //nodaymax-5
 //   const OnGenerateTrip = async () => {
-//   //  Validate form 
+//   //  Validate form
 //     if (
 //       formData?.NoOfDays > 5 ||
 //       !formData?.NoOfDays ||
@@ -543,7 +589,7 @@ export default CreateTrip;
 //               <div
 //                 key={index}
 //                 onClick={() => HandleInputChange("budget", item.title)}
-//                 className={`p-4 font-semibold border-2  
+//                 className={`p-4 font-semibold border-2
 //               rounded-lg cursor-pointer hover:shadow-[0_0_15px_#d391b0]
 //               ${formData?.budget === item.title && "shadow-[0_0_15px_#d391b0] border-3"}
 //               `}

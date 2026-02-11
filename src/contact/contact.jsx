@@ -82,17 +82,18 @@ const Contact = () => {
         <div className="w-full  text-[#651b4d] flex flex-col md:flex-row items-center md:items-start justify-center gap-10">
       <div>
       <video
-        className="w-70 h-70 rounded-full shadow-[0_0_15px_#d391b0]  border-4 border-[#651b4d] mt-4 object-cover"
+        className="w-90 h-70 rounded-[20px] shadow-[0_0_15px_#d391b0]  border-4 border-[#651b4d] mt-4 object-cover"
         autoPlay
         loop
         muted
         controls
       >
         <source
-          src="/feedback.mp4"
+          src="https://www.pexels.com/download/video/34338743/"
           type="video/mp4"
         />
-      </video></div>
+      </video>
+      </div>
 
       <div className="text-center mt-25 ml-10 animate__animated animate__bounceIn animate__infinite animate__slower block">
         <h1 className="text-3xl text-[#651b4d]  font-bold">
