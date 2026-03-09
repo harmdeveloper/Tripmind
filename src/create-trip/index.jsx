@@ -26,6 +26,7 @@ import axios from "axios";
 import { doc, setDoc } from "firebase/firestore";
 import { db } from "@/service/FirebaseConfig";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import { useNavigate } from "react-router-dom";
 
 function CreateTrip() {
   const [errors, setErrors] = useState({
@@ -48,6 +49,8 @@ function CreateTrip() {
     email: "",
     password: "",
   });
+//for navigation
+  const navigate = useNavigate();
   //google auth
   const handleAuthChange = (e) => {
     setAuthData({ ...authData, [e.target.name]: e.target.value });
@@ -206,7 +209,7 @@ function CreateTrip() {
       createdAt: new Date(),
     });
     setLoading(false);
-    toast("Trip generated and saved successfully! ✨");
+    navigate(`/view-trip/`+docId);
   };
 
   return (
@@ -429,234 +432,3 @@ function CreateTrip() {
 }
 
 export default CreateTrip;
-
-// import { Button } from "@/components/ui/button";
-// import { Input } from "@/components/ui/input";
-// import {
-//   AI_PROMPT,
-//   SelectBudgetOptions,
-//   SelectTravelesList,
-// } from "@/constants/option";
-// import React, { useEffect, useState } from "react";
-// // import GooglePlacesAutocomplete from "react-google-places-autocomplete";
-// import LocationInput from "@/components/ui/locationInput";
-// import { toast } from "react-toastify";
-// import { chatSession } from "@/service/AiModal";
-// import {
-//   Dialog,
-//   DialogContent,
-//   DialogDescription,
-//   DialogHeader,
-//   DialogTitle,
-//   DialogTrigger,
-// } from "@/components/ui/dialog";
-// import { FcGoogle } from "react-icons/fc";
-// import { useGoogleLogin } from "@react-oauth/google";
-// import axios from "axios";
-
-// function CreateTrip() {
-//   // //google place autocomplete
-//   // const [place, setPlace] = useState();
-//   //to save selected options
-//   const [formData, setFormData] = useState({});
-//   //for google input
-//   const [openDialog, setOpenDialog] = useState(false);
-//   //input change
-//   const HandleInputChange = (name, value) => {
-//     setFormData({
-//       ...formData,
-//       [name]: value,
-//     });
-//   };
-//   //shows effect
-//   useEffect(() => {
-//     console.log("formData:", formData);
-//   }, [formData]);
-//   //google login
-//   const login = useGoogleLogin({
-//     onSuccess: (codeResp) =>GetUserProfile(codeResp),
-//     onError: (error) => console.log("Google login error:", error),
-//   });
-//   //nodaymax-5
-//   const OnGenerateTrip = async () => {
-//   //  Validate form
-//     if (
-//       formData?.NoOfDays > 5 ||
-//       !formData?.NoOfDays ||
-//       !formData?.location ||
-//       !formData?.budget ||
-//       !formData?.travelers
-//     ) {
-//       toast(
-//         "🚨 Hold on! Make sure all fields are filled and days are below 5! 🔍✨",
-//         {
-//           theme: "light",
-//         },
-//       );
-//       return;
-//     }
-//       //check user login
-//     const user = localStorage.getItem("user");
-//     if (!user) {
-//       setOpenDialog(true);
-//       return;
-//     }
-// // AI PROMPT
-//     const FINAL_PROMPT = AI_PROMPT.replace("{location}", formData?.location)
-//       .replace("{totalDays}", formData?.NoOfDays)
-//       .replace("{travelers}", formData?.travelers)
-//       .replace("{budget}", formData?.budget)
-//       .replace("{totalDays}", formData?.NoOfDays);
-//     //prompt for Ai
-//     console.log("FINAL_PROMPT:", FINAL_PROMPT);
-//     //send output of ai
-//     try {
-//       const result = await chatSession.sendMessage(FINAL_PROMPT);
-//       console.log(result.response.text());
-//     } catch (err) {
-//       console.error("Gemini error:", err);
-//       toast.error("AI request failed, check console.");
-//     }
-//   };
-//   //for user profile
-//   const GetUserProfile = async(tokenInfo)=>{
-//     axios.get(`https://www.googleapis.com/oauth2/v1/userinfo?access_token=${tokenInfo?.access_token}`,{
-//       headers:{
-//         Authorization: `Bearer ${tokenInfo?.access_token}`,
-//         Accept: 'Application/json'
-//       }
-//     }).then((res)=>{
-//       console.log("Google user profile:", res);
-//       //store user data in local storage
-//       localStorage.setItem("user", JSON.stringify(res.data));
-//       setOpenDialog(false);
-//       OnGenerateTrip();
-//     })
-//   }
-//   return (
-//     <div className="sm:px-10 md:px-32 lg:px-56 xl:px-72 px-5 mt-10 text-[#651b4d]">
-//       <h2 className="font-bold text-3xl">
-//         <span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">
-//           Tell us your travel preferences
-//         </span>{" "}
-//         🏕️🌴
-//       </h2>
-//       <p className="mt-4 text-xl font-semibold ">
-//         Just provide some basic information, and our trip planner will generate
-//         a customized itinerary based on your preferences.
-//       </p>
-
-//       <div className="mt-12 flex flex-col gap-5">
-//         {/* location  */}
-//         <div className="border-2 border-[#651b4d] rounded-lg p-2  font-semibold hover:shadow-[0_0_15px_#d391b0] ">
-//           <h2 className="font-medium text-xl my-3">
-//             What is destination of choice?
-//           </h2>
-
-//           <LocationInput
-//             onSelect={(value) => HandleInputChange("location", value)}
-//           />
-
-//           {/* <GooglePlacesAutocomplete
-//             apiKey={import.meta.env.VITE_GOOGLE_PLACE_API_KEY}
-//             selectProps={{
-//               place,
-//               onChange: (v) => {
-//                 setPlace(v);
-//                 HandleInputChange('location',v);
-//               },
-//               placeholder: "Search for a location",
-//             }}
-//           /> */}
-//         </div>
-//         {/* days  */}
-//         <div>
-//           <h2 className="font-medium text-xl my-3">
-//             How many days are you planning your trip?
-//           </h2>
-//           <Input
-//             className="border-2 border-[#651b4d] rounded-lg p-2  font-semibold hover:shadow-[0_0_15px_#d391b0] "
-//             placeholder="Enter number of days max-5"
-//             type="number"
-//             onChange={(e) => HandleInputChange("NoOfDays", e.target.value)}
-//           />
-//         </div>
-//         {/* budget  */}
-//         <div>
-//           <h2 className="font-medium text-xl my-3">What is Your Budget?</h2>
-//           <div className="grid grid-cols-3 gap-5 mt-5">
-//             {SelectBudgetOptions.map((item, index) => (
-//               <div
-//                 key={index}
-//                 onClick={() => HandleInputChange("budget", item.title)}
-//                 className={`p-4 font-semibold border-2
-//               rounded-lg cursor-pointer hover:shadow-[0_0_15px_#d391b0]
-//               ${formData?.budget === item.title && "shadow-[0_0_15px_#d391b0] border-3"}
-//               `}
-//               >
-//                 <h2 className="text-4xl">{item.icon}</h2>
-//                 <h2 className="font-bold text-lg">{item.title}</h2>
-//                 <h2 className="text-sm">{item.desc}</h2>
-//               </div>
-//             ))}
-//           </div>
-//         </div>
-//         {/* travelers  */}
-//         <div>
-//           <h2 className="font-medium text-xl my-3">
-//             Who do you plan on traveling with on your next adventure?
-//           </h2>
-//           <div className="grid grid-cols-3 gap-5 mt-5">
-//             {SelectTravelesList.map((item, index) => (
-//               <div
-//                 key={index}
-//                 onClick={() => HandleInputChange("travelers", item.people)}
-//                 className={`p-4 font-semibold border-2  rounded-lg cursor-pointer hover:shadow-[0_0_15px_#d391b0]
-//                 ${formData?.travelers === item.people && "shadow-[0_0_15px_#d391b0] border-3"}
-//                 `}
-//               >
-//                 <h2 className="text-4xl">{item.icon}</h2>
-//                 <h2 className="font-bold text-lg">{item.title}</h2>
-//                 <h2 className="text-sm">{item.desc}</h2>
-//               </div>
-//             ))}
-//           </div>
-//         </div>
-//       </div>
-
-//       <div className="my-10 justify-end flex">
-//         <Button
-//           onClick={OnGenerateTrip}
-//           className="bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0]"
-//         >
-//           Generate Trip
-//         </Button>
-//       </div>
-
-//       {/* google dialog for login */}
-//       <Dialog open={openDialog} onOpenChange={(open) => setOpenDialog(open)}>
-//         <DialogContent className="bg-white rounded-lg  p-6 w-full sm:w-[400px] border-2 border-[#651b4d]  font-semibold hover:shadow-[0_0_15px_#d391b0]">
-//           <DialogHeader>
-//             <img className="w-55 h-16 " src="/head-logo.png" />
-//             <DialogTitle className="font-bold text-lg bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">
-//               Sign In with Google
-//             </DialogTitle>
-//             <DialogDescription className="text-[#651b4d] font-medium">
-//               Sign In to Tripmind with google Authentication securely to
-//               generate your trips✨
-//               <Button
-//                 onClick={login}
-//                 className="w-full mt-5 bg-linear-to-r from-[#651b4d] to-[#ce1891] rounded-lg cursor-pointer hover:border-2 border-[#651b4d]  hover:shadow-[0_0_15px_#d391b0]"
-//               >
-//                 <FcGoogle /> Sign In with Google
-//               </Button>
-//             </DialogDescription>
-//           </DialogHeader>
-//         </DialogContent>
-//       </Dialog>
-
-//     </div>
-//   );
-// }
-
-// export default CreateTrip;

@@ -13,6 +13,7 @@ import './index.css'
 import "animate.css/animate.min.css"
 import { ToastContainer } from 'react-toastify'
 import { Toaster } from 'sonner'
+import Viewtrip from './view-trip/[tripId]/index.jsx'
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,7 @@ const router = createBrowserRouter([
       { index: true, element: <App /> },
       { path: 'create-trip', element: <CreateTrip /> },
       { path: 'contact', element: <Contact /> },
+      { path: 'view-trip/:tripId', element: <Viewtrip /> },
     ],
   },
 ])
