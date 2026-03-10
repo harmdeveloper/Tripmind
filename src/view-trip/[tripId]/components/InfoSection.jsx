@@ -1,11 +1,41 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { Button } from '@/components/ui/button'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { IoIosSend,IoIosShareAlt  } from "react-icons/io";
 
 function InfoSection({ trip }) {
+  
+const [photo, setPhoto] = useState("/placeholder.PNG")
+useEffect(()=>{
+trip&&GetPlacePhoto();
+},[trip])
+
+const GetPlacePhoto = async () => {
+  const location = trip?.userSelection?.location
+  if(!location) return
+
+  const parts = location.split(",")
+  let place = parts[0].trim()
+  // agar pehla part Urdu me ho to English part use karo
+  if(/[\u0600-\u06FF]/.test(place) && parts[1]){
+    place = parts[1].trim()
+  }
+  try {
+    // fetch random image for the location
+    const res = await fetch(
+      `https://api.unsplash.com/photos/random?query=${encodeURIComponent(place)}&client_id=${import.meta.env.VITE_UNSPLASH_KEY}`
+    )
+    const data = await res.json()
+    setPhoto(data.urls?.regular || "/placeholder.PNG")
+  } catch (error) {
+    console.error("Error fetching image:", error)
+    setPhoto("/placeholder.PNG")
+  }
+}
+
   return (
     <div>
-      <img className='w-full h-[340px] object-cover rounded-xl bg-[#fae5e5] border-2 border-[#b10e7d]  ' src="/placeholder.PNG" alt="Trip Image" />
+      <img className='w-full h-[380px] object-cover rounded-xl bg-[#fae5e5] border-2 border-[#b10e7d]  ' src={photo} alt={trip?.userSelection?.location} onError={(e)=>{e.target.src="/placeholder.PNG"}} />
 
       <div className='flex justify-between items-center'>
       <div className='my-5 flex flex-col gap-2'>

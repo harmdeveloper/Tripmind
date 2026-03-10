@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import React from 'react'
 import PlaceCardItem from './PlaceCardItem';
 
@@ -9,11 +8,11 @@ function PlacesToVisit({trip}) {
     
     <div>
         {trip.TripData?.itinerary.map((item,index)=>(
-            <div>
+            <div key={index}>
                 <h2 className='font-bold text-lg text-[#651b4d] mt-4'>📅 Day {item.day}</h2>
                 <div className='grid md:grid-cols-2 gap-5'>
                 {item.activities.map((place,index)=>(
-                    <div className='my-3'>
+                    <div key={index} className='my-3'>
                     <h2 className="font-medium text-sm text-[#dd21a2]"><span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent"> Best Time to Visit: </span>{place.bestTimeToVisit}</h2>
                     <PlaceCardItem place={place}/>
                     </div>

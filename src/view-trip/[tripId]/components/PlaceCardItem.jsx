@@ -1,11 +1,42 @@
-import React from 'react'
+/* eslint-disable react-hooks/exhaustive-deps */
+
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 function PlaceCardItem({place}) {
+
+const [photo, setPhoto] = useState("/placeholder.PNG")
+useEffect(()=>{
+place&&GetPlacePhoto();
+},[place])
+const GetPlacePhoto = async () => {
+  const location =place?.placeName
+  if(!location) return
+
+  const parts = location.split(",")
+  let placeName = parts[0].trim()
+  // agar pehla part Urdu me ho to English part use karo
+  if(/[\u0600-\u06FF]/.test(placeName) && parts[1]){
+    placeName = parts[1].trim()
+  }
+  try {
+    // fetch random image for the location
+    const res = await fetch(
+`https://api.unsplash.com/photos/random?query=${encodeURIComponent(placeName)}&client_id=${import.meta.env.VITE_UNSPLASH_KEY}`
+)
+    const data = await res.json()
+      if (data && data.urls) {
+        setPhoto(data.urls.regular)
+      }
+    } catch (error) {
+      console.error("Image error:", error)
+      setPhoto("/placeholder.PNG")
+  }
+}
   return (
     <Link to={"https://www.google.com/maps/search/?api=1&query="+place?.placeName} target="_blank" >
     <div className='border-2 border-[#b10e7d]  rounded-xl p-3 mt-2 flex gap-5 hover:scale-105 transition-all hover:shadow-md cursor-pointer'>
-      <img className="w-[130px] h-[130px] rounded-xl" src="/placeholder.PNG" alt="hotel image"/>
+      <img className="w-[130px] h-[130px] rounded-xl" src={photo} alt={place.placeName} onError={(e)=>{e.target.src="/placeholder.PNG"}} />
       <div>
         <h2 className='text-[#b10e7d] font-bold text-lg '>{place.placeName}</h2>
         <p className='text-[#c04699] text-sm'>{place.details}</p>
