@@ -23,10 +23,12 @@ import {
 import { FcGoogle } from "react-icons/fc";
 import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
+import { auth, db } from "@/service/FirebaseConfig";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
-import { db } from "@/service/FirebaseConfig";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { useNavigate } from "react-router-dom";
+import { signInWithEmailAndPassword } from "firebase/auth";
 
 function CreateTrip() {
   const [errors, setErrors] = useState({
@@ -55,30 +57,141 @@ function CreateTrip() {
   const handleAuthChange = (e) => {
     setAuthData({ ...authData, [e.target.name]: e.target.value });
   };
-  //email auth
-  const handleEmailAuth = async () => {
-    try {
-      const url =
-        authMode === "login"
-          ? "http://localhost:5173/api/user/login"
-          : "http://localhost:5173/api/user/register";
+  //handle login with email and password
+const handleLogin = async () => {
+  try {
+    const userCredential = await signInWithEmailAndPassword(
+      auth,
+      authData.email,
+      authData.password
+    );
 
-      const res = await axios.post(url, authData);
+    console.log("User logged in:", userCredential.user);
+    toast.success("👋 Welcome back! You’re logged in.");
+    // Store user info locally
+    localStorage.setItem("user", JSON.stringify({
+      email: userCredential.user.email,
+      uid: userCredential.user.uid,
+    }));
+    localStorage.setItem("token", userCredential.user.accessToken);
+    setOpenDialog(false);
+    OnGenerateTrip();
+  } catch (error) {
+    console.error(error.message);
+    toast.error(getFirebaseErrorMessage(error.code));
+  }
+};
+//handle signup with email and password and save user data in firestore
+const handleSignup = async () => {
+  try {
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      authData.email,
+      authData.password
+    );
 
-      if (res.data.success) {
-        localStorage.setItem("user", JSON.stringify(res.data.user));
-        localStorage.setItem("token", res.data.token);
-        toast("Logged in successfully ✨");
-        setOpenDialog(false);
-        OnGenerateTrip();
-      } else {
-        toast(res.data.message);
+    const { name, email } = authData;
+
+    // Save extra info in Firestore
+    await setDoc(doc(db, "Users", userCredential.user.uid), {
+      name: name,
+      email: email,
+      createdAt: new Date(),
+    });
+
+    console.log("User saved in Firestore!");
+     toast.success("Account created successfully 🎉");
+    // Save token/user locally (optional)
+    localStorage.setItem("user", JSON.stringify({
+      name: name,
+      email: email,
+      uid: userCredential.user.uid,
+    }));
+
+    localStorage.setItem("token", userCredential.user.accessToken);
+    // Close dialog & continue
+    setOpenDialog(false);
+    OnGenerateTrip();
+  } catch (error) {
+    console.error(error.message);
+    toast.error(getFirebaseErrorMessage(error.code));
+  }
+};
+  //google login
+  const login = useGoogleLogin({
+    onSuccess: (codeResp) => GetUserProfile(codeResp),
+    onError: (error) => console.log("Google login error:", error),
+  });
+  //for user profile
+  const GetUserProfile = async (tokenInfo) => {
+  try {
+    const res = await axios.get(
+      `https://www.googleapis.com/oauth2/v1/userinfo?access_token=${tokenInfo?.access_token}`,
+      {
+        headers: {
+          Authorization: `Bearer ${tokenInfo?.access_token}`,
+          Accept: "Application/json",
+        },
       }
-    } catch (error) {
-      toast("🚨 Authentication failed 😢");
-    }
-  };
-  //input change
+    );
+
+    const user = res.data;
+
+    // Save user in Firestore (if not exists)
+    await setDoc(doc(db, "Users", user.id), {
+      name: user.name,
+      email: user.email,
+      createdAt: new Date(),
+    }, { merge: true }); // merge: true ensures we don't overwrite existing data
+    // Store locally
+    localStorage.setItem("user", JSON.stringify(user));
+    localStorage.setItem("token", tokenInfo.access_token);
+    setOpenDialog(false);
+    OnGenerateTrip();
+  } catch (error) {
+    console.error("Google login error:", error);
+    toast.error("Google login failed");
+  }
+};
+  // handleSubmit function
+  const handleSubmit = () => {
+  let valid = true;
+  const newErrors = { name: "", email: "", password: "", terms: "" };
+
+  if (authMode === "signup" && !authData.name) {
+    newErrors.name = "Name is required.";
+    valid = false;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authData.email)) {
+    newErrors.email = "Enter a valid email address.";
+    valid = false;
+  }
+  if (
+    !/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/.test(
+      authData.password
+    )
+  ) {
+    newErrors.password =
+      "Password must be 8+ chars, include number, letter & special char.";
+    valid = false;
+  }
+  if (authMode === "signup" && !agreeTerms) {
+  newErrors.terms = "You must agree to the terms & privacy policy.";
+  valid = false;
+  }
+
+  setErrors(newErrors);
+
+  if (!valid) return;
+
+  // Firebase Auth handling
+  if (authMode === "signup") {
+    handleSignup();
+  } else if (authMode === "login") {
+    handleLogin();
+  }
+};
+//input change
   const HandleInputChange = (name, value) => {
     setFormData({
       ...formData,
@@ -89,12 +202,7 @@ function CreateTrip() {
   useEffect(() => {
     console.log("formData:", formData);
   }, [formData]);
-  //google login
-  const login = useGoogleLogin({
-    onSuccess: (codeResp) => GetUserProfile(codeResp),
-    onError: (error) => console.log("Google login error:", error),
-  });
-  //nodaymax-5
+//nodaymax-5
   const OnGenerateTrip = async () => {
     //  Validate form
     if (
@@ -104,17 +212,17 @@ function CreateTrip() {
       !formData?.budget ||
       !formData?.travelers
     ) {
-      toast(
+      toast.warn(
         "🚨 Hold on! Make sure all fields are filled and days are below 5! 🔍✨",
         {
           theme: "light",
-        },
+        }
       );
       return;
     }
     //check user login
-    const token = localStorage.getItem("token");
-    if (!token) {
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+     if (!user){
       setOpenDialog(true);
       return;
     }
@@ -134,67 +242,17 @@ function CreateTrip() {
       setLoading(false);
       SaveAiTrip(result.response.text());
     } catch (err) {
+      setLoading(false);
       console.error("Gemini error:", err);
       // Check if it's a quota error
       if (err?.message?.includes("quota")) {
-        toast(
+        toast.error(
           "🚨 Oops! You've reached your limit of trip generations for today.Come back tomorrow ✨",
         );
       } else {
-        toast("🚨 AI request failed, check console.");
+        toast.error("🚨 AI request failed, check console.");
       }
     }
-  };
-  //for user profile
-  const GetUserProfile = async (tokenInfo) => {
-    axios
-      .get(
-        `https://www.googleapis.com/oauth2/v1/userinfo?access_token=${tokenInfo?.access_token}`,
-        {
-          headers: {
-            Authorization: `Bearer ${tokenInfo?.access_token}`,
-            Accept: "Application/json",
-          },
-        },
-      )
-      .then((res) => {
-        console.log("Google user profile:", res);
-        //store user data in local storage
-        localStorage.setItem("user", JSON.stringify(res.data));
-        localStorage.setItem("token", tokenInfo.access_token);
-        setOpenDialog(false);
-        OnGenerateTrip();
-      });
-  };
-  // handleSubmit function
-  const handleSubmit = () => {
-    let valid = true;
-    const newErrors = { name: "", email: "", password: "", terms: "" };
-
-    if (authMode === "signup" && !authData.name) {
-      newErrors.name = "Name is required.";
-      valid = false;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authData.email)) {
-      newErrors.email = "Enter a valid email address.";
-      valid = false;
-    }
-    if (
-      !/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/.test(
-        authData.password,
-      )
-    ) {
-      newErrors.password =
-        "Password must be 8+ chars, include number, letter & special char.";
-      valid = false;
-    }
-    if (!agreeTerms) {
-      newErrors.terms = "You must agree to the terms & privacy policy.";
-      valid = false;
-    }
-
-    setErrors(newErrors);
-    if (valid) handleEmailAuth();
   };
   //save aitrip to db
   const SaveAiTrip = async (TripData) => {
@@ -211,6 +269,32 @@ function CreateTrip() {
     setLoading(false);
     navigate(`/view-trip/`+docId);
   };
+//friendly firebase erors
+const getFirebaseErrorMessage = (errorCode) => {
+  switch (errorCode) {
+   case "auth/email-already-in-use":
+  return "📧 This email is already registered. Try logging in instead 🙂";
+
+case "auth/invalid-email":
+  return "⚠️ Hmm… that email doesn’t look right. Please enter a valid email.";
+
+case "auth/user-not-found":
+  return "🔍 We couldn’t find an account with this email.";
+
+case "auth/wrong-password":
+  return "🔑 Oops! That password isn’t correct. Please try again.";
+
+case "auth/weak-password":
+  return "🛡️ Your password should be at least 6 characters for better security.";
+
+case "auth/too-many-requests":
+  return "⏳ Too many attempts. Please wait a moment and try again.";
+
+default:
+  return "😅 Something went wrong on our side. Please try again.";
+  }
+};
+
 
   return (
     <div className="sm:px-10 md:px-32 lg:px-56 xl:px-72 px-5 mt-10 text-[#651b4d]">
