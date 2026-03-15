@@ -1,3 +1,5 @@
+/* eslint-disable no-undef */
+/* eslint-disable no-unused-vars */
 // import axios from "axios"
 // const BASE_URL="https://places.googleapis.com/v1/places:searchText"
 
@@ -9,3 +11,6 @@
 //     }
 // }
 // export const GetPlaceDetails=(data)=>axios.post(BASE_URL,data,config)
+
+// server/routes/photos.js
+

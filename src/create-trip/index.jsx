@@ -204,7 +204,7 @@ function CreateTrip() {
     await setDoc(doc(db, "Ai-Trips", docId), {
       userSelection: formData,
       TripData:JSON.parse(TripData),
-      userEmial: User?.email,
+      userEmail: User?.email,
       id: docId,
       createdAt: new Date(),
     });
