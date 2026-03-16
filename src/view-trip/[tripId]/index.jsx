@@ -31,7 +31,7 @@ useEffect(()=>{
         }
     }
   return (
-    <div className='p-10 md:px-20 lg:px-44 '>
+    <div id="trip-container" className='p-10 md:px-20 lg:px-44 '>
         {/* information section */}
         <InfoSection trip={trip}/>
         {/* recommneded hotels */}

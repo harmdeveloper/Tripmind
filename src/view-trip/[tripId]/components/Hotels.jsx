@@ -50,7 +50,7 @@ ${place} tourism${place} landmark&client_id=${import.meta.env.VITE_UNSPLASH_KEY}
           <Link  to={"https://www.google.com/maps/search/?api=1&query="+hotel?.hotelName+","+hotel?.address}  target="_blank"  key={index}>
             <div className='hover:scale-105 transition-all cursor-pointer'>
               {/* <img className="rounded-lg bg-[#ffdddd] border-2 border-[#b10e7d] h-[180px] w-full object-cover" src={hotelPhotos[hotel?.hotelName]} alt={hotel?.hotelName} onError={(e)=>{e.target.src="/placeholder.PNG"}} /> */}
-              <img className="w-full h-[180px] object-cover rounded-xl bg-[#fae5e5] hover:border-3 hover:border-[#b10e7d]" src={hotelPhotos[hotel?.hotelName]} alt={hotel?.hotelName}
+              <img id={`hotel-${hotel.hotelName}`} className="w-full h-[180px] object-cover rounded-xl bg-[#fae5e5] hover:border-3 hover:border-[#b10e7d]" src={hotelPhotos[hotel?.hotelName]} alt={hotel?.hotelName}
                 onError={(e)=>{
                   //LoremFlickr → Placeholder fallback
                   if(!e.target.dataset.fallback1){
