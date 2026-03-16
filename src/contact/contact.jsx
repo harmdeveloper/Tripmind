@@ -1,6 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useEffect  } from "react";
+import { db } from "@/service/FirebaseConfig";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+
 
 const Contact = () => {
+  
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -51,30 +57,72 @@ const Contact = () => {
     setErrors(tempErrors);
     return isValid;
   };
+  
+ const handleSubmit = async (e) => {
+  e.preventDefault();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  // check if user logged in
+  const user = JSON.parse(localStorage.getItem("user"));
 
-    if (validate()) {
-      setSuccess("Message submitted successfully (local only — no backend).");
+  if (!user) {
+    toast.error("Please login first to submit feedback 🔐");
+    navigate("/"); // redirect to login/home
+    return;
+  }
 
-      // reset form
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        city: "",
-        country: "",
-        phone: "",
-        subject: "",
-        message: "",
-      });
+  if (!validate()) {
+    setSuccess("");
+    return;
+  }
 
-      setErrors({});
-    } else {
-      setSuccess("");
-    }
-  };
+  try {
+    await addDoc(collection(db, "Feedback"), {
+  ...formData,
+  rating: rating,
+  userEmail: user.email,
+  userName: user.name,
+  createdAt: serverTimestamp(),
+});
+
+    toast.success("Thank you for your feedback 😊");
+
+    setSuccess("Thank you! Your feedback was submitted.");
+
+    setFormData({
+      firstName: "",
+      lastName: "",
+      email: "",
+      city: "",
+      country: "",
+      phone: "",
+      subject: "",
+      message: "",
+    });
+
+    setErrors({});
+  } catch (error) {
+    console.error("Error saving feedback:", error);
+    toast.error("Something went wrong. Try again later.");
+  }
+};
+
+const navigate = useNavigate();
+
+useEffect(() => {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (user) {
+    setFormData((prev) => ({
+      ...prev,
+      firstName: user?.name?.split(" ")[0] || "",
+      lastName: user?.name?.split(" ")[1] || "",
+      email: user?.email || "",
+    }));
+  }
+}, []);
+
+const [rating, setRating] = useState(5);
+  
   return (
     <div className="w-full min-h-screenbg-white flex flex-col items-center p-4">
         
@@ -106,7 +154,6 @@ const Contact = () => {
         </h1>
       </div>
       </div>
-
       {/* Form Container */}
       <div className="w-full mt-10 bg-[#fae5e5] shadow-[0_0_15px_#d391b0] rounded-lg p-6 md:p-10 flex flex-col md:flex-row gap-10 text-[#651b4d]  md:px-22 ">
         {/* Left Section */}
@@ -191,14 +238,13 @@ const Contact = () => {
                 name="city"
                 type="text"
                 placeholder="city"
-                value={formData.country}
+                value={formData.city}
                 onChange={handleChange}
                 className="w-1/2 border p-2 rounded-md hover:shadow-[0_0_15px_#d391b0] hover:border-2"
                 required
               />
 
             </div>
-
             <input
               name="phone"
               type="text"
@@ -206,24 +252,28 @@ const Contact = () => {
               value={formData.phone}
               onChange={handleChange}
               className="w-full border p-2 rounded-md mt-2 hover:shadow-[0_0_15px_#d391b0] hover:border-2"
-              required
-            />
+              required/>
             {errors.phone && (
               <p className="text-red-500 text-xs">{errors.phone}</p>
             )}
-
             <label className="mt-2 block font-medium">Subject:</label>
             <select
               name="subject"
               value={formData.subject}
               onChange={handleChange}
-              className="w-full border p-2 rounded-md hover:shadow-[0_0_15px_#d391b0] hover:border-2"
-            >
+              className="w-full border p-2 rounded-md hover:shadow-[0_0_15px_#d391b0] hover:border-2">
               <option>Review</option>
               <option> Quality</option>
               <option>Other</option>
             </select>
-
+            <label className="mt-3 block font-medium">Rating:</label>
+            <div className="flex gap-2 mt-2">
+             {[1,2,3,4,5].map((star) => (
+             <span key={star} onClick={() => setRating(star)}
+             className={`cursor-pointer text-2xl ${ star <= rating ? "text-yellow-500" : "text-gray-300" }`}>
+             ☆
+            </span>))}
+             </div> 
             <label className="mt-2 block font-medium ">Message:</label>
             <input
               name="message"
@@ -231,9 +281,7 @@ const Contact = () => {
               placeholder="Message (max 100 chars)"
               value={formData.message}
               onChange={handleChange}
-              className="w-full border p-2 rounded-md hover:shadow-[0_0_15px_#d391b0] hover:border-2"
-            />
-
+              className="w-full border p-2 rounded-md hover:shadow-[0_0_15px_#d391b0] hover:border-2"/>
             <button
               type="submit"
               className="mt-6 w-1/2 mx-auto block bg-linear-to-r from-[#651b4d] to-[#ce1891] text-white font-medium py-2 rounded-md cursor-pointer hover:shadow-[0_0_15px_#d391b0] hover:border-2 border-[#651b4d]">
@@ -242,6 +290,7 @@ const Contact = () => {
           </form>
         </div>
       </div>
+
     </div>
   );
 };
