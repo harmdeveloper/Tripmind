@@ -17,10 +17,11 @@ useEffect(()=>{
           place = parts[1].trim()
         }
         try{
-          const res = await fetch(
-            `https://api.unsplash.com/photos/random?query=${encodeURIComponent(place)}
-${place} tourism${place} landmark&client_id=${import.meta.env.VITE_UNSPLASH_KEY}`
-          )
+          const query = `${place} tourism landmark`;
+
+const res = await fetch(
+  `https://api.unsplash.com/photos/random?query=${encodeURIComponent(query)}&client_id=${import.meta.env.VITE_UNSPLASH_KEY}`
+);
           if(!res.ok){
             photos[hotel?.hotelName] =
               `https://loremflickr.com/800/600/${encodeURIComponent(place)}`
@@ -46,7 +47,8 @@ ${place} tourism${place} landmark&client_id=${import.meta.env.VITE_UNSPLASH_KEY}
 
       <h2 className="font-bold text-2xl mt-3"><span className='bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent'>Hotel recommendations</span></h2>
       <div className='grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 mt-3'>
-        {trip?.TripData?.hotels?.map((hotel,index)=>(
+       {trip?.TripData?.hotels?.length > 0 &&
+ trip.TripData.hotels.map((hotel,index)=>(
           <Link  to={"https://www.google.com/maps/search/?api=1&query="+hotel?.hotelName+","+hotel?.address}  target="_blank"  key={index}>
             <div className='hover:scale-105 transition-all cursor-pointer'>
               {/* <img className="rounded-lg bg-[#ffdddd] border-2 border-[#b10e7d] h-[180px] w-full object-cover" src={hotelPhotos[hotel?.hotelName]} alt={hotel?.hotelName} onError={(e)=>{e.target.src="/placeholder.PNG"}} /> */}

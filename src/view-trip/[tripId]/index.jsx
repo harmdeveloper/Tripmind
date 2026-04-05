@@ -12,7 +12,8 @@ const Viewtrip = () => {
     // Access the tripId parameter from the URL
     const {tripId}=useParams();
 
-    const [trip,setTrip]= useState([]);
+const [trip, setTrip] = useState(null);
+
 useEffect(()=>{
     tripId&&GetTripData();
 },[tripId])

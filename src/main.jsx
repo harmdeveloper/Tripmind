@@ -15,6 +15,7 @@ import { ToastContainer } from 'react-toastify'
 import { Toaster } from 'sonner'
 import Viewtrip from './view-trip/[tripId]/index.jsx'
 import MyTrips from './my-trips/index.jsx'
+import EditTrip from './my-trips/components/EditTrip.jsx'
 
 const router = createBrowserRouter([
   {
@@ -32,6 +33,7 @@ const router = createBrowserRouter([
       { path: 'contact', element: <Contact /> },
       { path: 'view-trip/:tripId', element: <Viewtrip /> },
       { path: 'my-trips', element: <MyTrips /> },
+      { path: 'edit-trip/:id', element: <EditTrip /> },
     ],
   },
 ])

@@ -35,6 +35,10 @@ function MyTrips() {
     setLoading(false); // done loading
   };
 
+   const handleDeleteTrip = (id) => {
+  setUserTrips(prev => prev.filter(trip => trip.id !== id));
+};
+
   return (
     <div className="sm:px-10 md:px-32 lg:px-56 xl:px-72 px-5 mt-10 text-[#651b4d]">
       <h2 className="font-bold text-3xl">
@@ -67,8 +71,8 @@ function MyTrips() {
       ) : (
         // Display trips
         <div className="grid grid-cols-2 mt-10 md:grid-cols-3 gap-5">
-          {userTrips.map((trip, index) => (
-            <UserTripCardItem trip={trip} key={index} />
+          {userTrips.map((trip) => (
+            <UserTripCardItem trip={trip} onDelete={handleDeleteTrip} key={trip.id} />
           ))}
         </div>
       )}
