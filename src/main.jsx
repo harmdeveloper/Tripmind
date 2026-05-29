@@ -2,7 +2,6 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom'
 import { GoogleOAuthProvider } from '@react-oauth/google'
-
 import App from './App.jsx'
 import CreateTrip from './create-trip/index.jsx'
 import Contact from './contact/contact.jsx'
@@ -16,6 +15,17 @@ import { Toaster } from 'sonner'
 import Viewtrip from './view-trip/[tripId]/index.jsx'
 import MyTrips from './my-trips/index.jsx'
 import EditTrip from './my-trips/components/EditTrip.jsx'
+import HotelProvider from './hotel-provider/HotelProvider.jsx'
+import AdminPanel from './admin/AdminPanel.jsx'
+import ProtectedRoute from './components/ui/custom/ProtectedRoute.jsx'
+import HotelRequest from './admin/HotelRequests.jsx'
+import Providers from './admin/Providers.jsx'
+import Analytics from './admin/Analytics.jsx'
+import Reports from './admin/Reports.jsx'
+import HotelDashboard from './hotel-provider/HotelDashboard.jsx'
+import AdminLayout from './admin/AdminLayout.jsx'
+
+
 
 const router = createBrowserRouter([
   {
@@ -34,6 +44,15 @@ const router = createBrowserRouter([
       { path: 'view-trip/:tripId', element: <Viewtrip /> },
       { path: 'my-trips', element: <MyTrips /> },
       { path: 'edit-trip/:id', element: <EditTrip /> },
+      { path: 'hotel-provider',   element: <HotelProvider />,},
+      {path: "/admin",element: <ProtectedRoute role="admin"><AdminLayout /></ProtectedRoute>,
+  children: [ { index: true, element: <AdminPanel /> },
+    { path: "requests", element: <HotelRequest /> },
+    { path: "providers", element: <Providers /> },
+    { path: "analytics", element: <Analytics /> },
+    { path: "reports", element: <Reports /> },],},
+      {path: "hotel-dashboard",element: ( <ProtectedRoute role="provider"><HotelDashboard /></ProtectedRoute>),}
+
     ],
   },
 ])

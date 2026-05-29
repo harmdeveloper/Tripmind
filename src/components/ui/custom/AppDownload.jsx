@@ -3,7 +3,7 @@ import { Button } from '../button'
 
 const AppDownload = () => {
   return (
-    <div className="flex justify-center items-center gap-10 relative w-full mt-2.5 mb-2.5  max-sm:mt-100">
+    <div className="flex justify-center items-center gap-10 relative w-full mt-2.5 mb-12  max-sm:mt-100">
       
       <img
         className="shadow-[0_0_15px_#d391b0] object-fit mt-[100px] hidden lg:block lg:w-95 md:block md:w-70 "

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 const Footer = () => {
   return (
    <div
-      className="text-[#5a0f42] bg-[#ffe4e4] shadow-[0_0_5px_#d391b0] flex flex-col items-center gap-5 px-[8vw] pt-10 mt-12"
+      className="text-[#5a0f42] bg-[#ffe4e4] shadow-[0_0_5px_#d391b0] flex flex-col items-center gap-5 px-[8vw] pt-10 "
       id="footer"
     >
       <hr className="w-full h-0.5 bg-[#720d52] border-none my-5" />

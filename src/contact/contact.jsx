@@ -134,7 +134,7 @@ const [rating, setRating] = useState(5);
         autoPlay
         loop
         muted
-        controls
+         playsInline
       >
         <source
           src="https://www.pexels.com/download/video/34338743/"
