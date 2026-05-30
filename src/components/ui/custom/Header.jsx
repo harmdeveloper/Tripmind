@@ -351,23 +351,44 @@ const Header = () => {
 
   //
 const [notificationCount, setNotificationCount] = useState(0);
+const [shownNotifications, setShownNotifications] = useState([]);
+
 useEffect(() => {
   if (user?.role !== "admin") return;
 
- const q = query(
-  collection(db, "adminNotifications"),
-  where("isRead", "==", false),
-  where("uid", "==", user?.uid) 
-);
+  const q = query(
+    collection(db, "adminNotifications"),
+    where("isRead", "==", false)
+  );
 
   const unsubscribe = onSnapshot(
     q,
-    (snapshot) => setNotificationCount(snapshot.size),
+    (snapshot) => {
+      setNotificationCount(snapshot.size);
+
+      snapshot.docChanges().forEach((change) => {
+        if (change.type === "added") {
+          const data = change.doc.data();
+
+          // duplicate toast prevent
+          if (!shownNotifications.includes(change.doc.id)) {
+            toast.info(`🏨 ${data.message}`);
+
+            setShownNotifications((prev) => [
+              ...prev,
+              change.doc.id,
+            ]);
+          }
+        }
+      });
+    },
     (error) => console.error("Notification error:", error)
   );
 
   return () => unsubscribe();
-}, [user]);
+}, [user, shownNotifications]);
+
+
 
   return (
     // fixed top-0 left-0 w-full z-50 for fixed header

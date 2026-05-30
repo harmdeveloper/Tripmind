@@ -52,14 +52,13 @@ function HotelRequest() {
         });
       }
 
-      await addDoc(collection(db, "adminNotifications"), {
-        uid: request.uid,
-        name: request.ownerName,
-        type: "hotel_request",
-        message: "Your hotel request has been approved 🎉",
-        isRead: false,
-        createdAt: serverTimestamp(),
-      });
+      await addDoc(collection(db, "userNotifications"), {
+  uid: request.uid,
+  type: "hotel_request",
+  message: "Your hotel request has been approved 🎉",
+  isRead: false,
+  createdAt: serverTimestamp(),
+});
 
       toast.success("Request Approved");
       fetchRequests();
@@ -75,13 +74,13 @@ function HotelRequest() {
         status: "rejected",
       });
 
-      await addDoc(collection(db, "adminNotifications"), {
-        uid: request.uid || "",
-        type: "hotel_request",
-        message: "Your hotel request has been rejected ❌",
-        isRead: false,
-        createdAt: serverTimestamp(),
-      });
+     await addDoc(collection(db, "userNotifications"), {
+  uid: request.uid,
+  type: "hotel_request",
+  message: "Your hotel request has been rejected ❌",
+  isRead: false,
+  createdAt: serverTimestamp(),
+});
 
       toast.error("Request Rejected");
       fetchRequests();

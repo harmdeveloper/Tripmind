@@ -186,8 +186,8 @@ const [notifications, setNotifications] = useState([]);
 
     try {
       // DUPLICATE EMAIL CHECK
-     const q = query(
-  collection(db, "hotelProviders"),
+   const q = query(
+  collection(db, "userNotifications"),
   where("uid", "==", currentUser.uid)
 );
 
@@ -224,10 +224,12 @@ if (alreadyExists) {
         status: "pending",
         createdAt: serverTimestamp(),
       });
-      await addDoc(collection(db, "adminNotifications"), {
-  uid: currentUser.uid, 
+     await addDoc(collection(db, "adminNotifications"), {
   type: "hotel_request",
-  message: `New hotel provider request from ${hotelData.ownerName}`,
+  ownerName: hotelData.ownerName,
+  hotelName: hotelData.hotelName,
+  uid: currentUser.uid,
+  message: `${hotelData.ownerName} submitted a request for ${hotelData.hotelName}`,
   isRead: false,
   createdAt: serverTimestamp(),
 });
