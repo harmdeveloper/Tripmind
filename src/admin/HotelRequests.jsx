@@ -8,6 +8,8 @@ import {
   updateDoc,
   addDoc,
   serverTimestamp,
+  query,
+  where,
 } from "firebase/firestore";
 import { toast } from "react-toastify";
 
@@ -29,7 +31,11 @@ function HotelRequest() {
         ...doc.data(),
       }));
 
-      data.sort((a, b) => b.createdAt?.seconds - a.createdAt?.seconds);
+      data.sort(
+  (a, b) =>
+    (b.createdAt?.seconds || 0) -
+    (a.createdAt?.seconds || 0)
+);
 
       setRequests(data);
     } catch (error) {
@@ -38,59 +44,75 @@ function HotelRequest() {
       setLoading(false);
     }
   };
-
   // APPROVE
   const approveProvider = async (request) => {
-    try {
-      await updateDoc(doc(db, "hotelProviders", request.id), {
-        status: "approved",
+  try {
+    await updateDoc(doc(db, "hotelProviders", request.id), {
+      status: "approved",
+    });
+
+    if (request.uid) {
+      await updateDoc(doc(db, "Users", request.uid), {
+        role: "provider",
       });
-
-      if (request.uid) {
-        await updateDoc(doc(db, "Users", request.uid), {
-          role: "provider",
-        });
-      }
-
-      await addDoc(collection(db, "userNotifications"), {
-  uid: request.uid,
-  type: "hotel_request",
-  message: "Your hotel request has been approved 🎉",
-  isRead: false,
-  createdAt: serverTimestamp(),
-});
-
-      toast.success("Request Approved");
-      fetchRequests();
-    } catch (error) {
-      toast.error("Error approving request");
     }
-  };
 
+    await addDoc(collection(db, "userNotifications"), {
+       uid: request.uid,
+      type: "hotel_request",
+       message: `🎉 Congratulations! Your hotel request for ${request.hotelName} has been approved.`,
+      isRead: false,
+      createdAt: serverTimestamp(),
+    });
+
+    toast.success("Request Approved");
+    fetchRequests();
+  } catch (error) {
+    toast.error("Error approving request");
+  }
+};
   // REJECT
   const rejectProvider = async (request) => {
-    try {
-      await updateDoc(doc(db, "hotelProviders", request.id), {
-        status: "rejected",
-      });
+  try {
+    await updateDoc(doc(db, "hotelProviders", request.id), {
+      status: "rejected",
+    });
+    await addDoc(collection(db, "userNotifications"), {
+       uid: request.uid,
+      type: "hotel_request",
+       message: `❌ Sorry! Your hotel request for ${request.hotelName} has been rejected.`,
+      isRead: false,
+      createdAt: serverTimestamp(),
+    });
 
-     await addDoc(collection(db, "userNotifications"), {
-  uid: request.uid,
-  type: "hotel_request",
-  message: "Your hotel request has been rejected ❌",
-  isRead: false,
-  createdAt: serverTimestamp(),
-});
+    toast.error("Request Rejected");
+    fetchRequests();
+  } catch (error) {
+    toast.error("Error rejecting request");
+  }
+};
 
-      toast.error("Request Rejected");
-      fetchRequests();
-    } catch (error) {
-      toast.error("Error rejecting request");
-    }
-  };
+ const markAdminNotificationsRead = async () => {
+  const q = query(
+    collection(db, "adminNotifications"),
+    where("isRead", "==", false)
+  );
+
+  const snap = await getDocs(q);
+
+  snap.forEach(async (item) => {
+    await updateDoc(
+      doc(db, "adminNotifications", item.id),
+      {
+        isRead: true,
+      }
+    );
+  });
+};
 
   useEffect(() => {
     fetchRequests();
+    markAdminNotificationsRead();
   }, []);
 
   if (loading) {

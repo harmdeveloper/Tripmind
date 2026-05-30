@@ -25,12 +25,10 @@ import {
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
 } from "firebase/auth";
-import { collection, getDoc, query, where } from "firebase/firestore";
-import { doc, setDoc } from "firebase/firestore";
+import { collection, getDoc, query, where,onSnapshot ,doc, setDoc } from "firebase/firestore";
 import { toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Input } from "@/components/ui/input";
-import { onSnapshot } from "firebase/firestore";
 
 const Header = () => {
   const activeClass =
@@ -371,14 +369,21 @@ useEffect(() => {
           const data = change.doc.data();
 
           // duplicate toast prevent
-          if (!shownNotifications.includes(change.doc.id)) {
-            toast.info(`🏨 ${data.message}`);
+          // if (!shownNotifications.includes(change.doc.id)) {
+          //   toast.info(`🏨 ${data.message}`);
 
-            setShownNotifications((prev) => [
-              ...prev,
-              change.doc.id,
-            ]);
-          }
+          //   setShownNotifications((prev) => [
+          //     ...prev,
+          //     change.doc.id,
+          //   ]);
+          // }
+           if (!shownNotifications.includes(change.doc.id)) {
+        toast.info(`🏨 ${data.message}`);
+
+        const updated = [...shownNotifications, change.doc.id];
+        setShownNotifications(updated);
+        localStorage.setItem("shownNotifications", JSON.stringify(updated));
+      }
         }
       });
     },

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef  } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "react-toastify";
@@ -12,7 +12,9 @@ import {
   query,
   where,
   getDocs,
-  onSnapshot
+  onSnapshot,
+  doc, 
+  updateDoc
 } from "firebase/firestore";
 import axios from "axios";
 
@@ -44,8 +46,9 @@ function HotelProvider() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 const [notifications, setNotifications] = useState([]);
+const previousNotifications = useRef([]);
 
-  //
+
   const navigate = useNavigate();
 
   const servicesList = [
@@ -186,8 +189,9 @@ const [notifications, setNotifications] = useState([]);
 
     try {
       // DUPLICATE EMAIL CHECK
-   const q = query(
-  collection(db, "userNotifications"),
+
+      const q = query(
+  collection(db, "hotelProviders"),
   where("uid", "==", currentUser.uid)
 );
 
@@ -195,11 +199,7 @@ const querySnapshot = await getDocs(q);
 
 const alreadyExists = querySnapshot.docs.some((doc) => {
   const data = doc.data();
-
-  return (
-    data.status === "pending" ||
-    data.status === "approved"
-  );
+  return data.status === "pending" || data.status === "approved";
 });
 
 if (alreadyExists) {
@@ -329,27 +329,62 @@ if (alreadyExists) {
     setImages(updated);
   };
 
-  useEffect(() => {
+useEffect(() => {
   const currentUser = JSON.parse(localStorage.getItem("user"));
-
   if (!currentUser?.uid) return;
 
   const q = query(
-    collection(db, "adminNotifications"),
+    collection(db, "userNotifications"),
     where("uid", "==", currentUser.uid)
   );
 
   const unsub = onSnapshot(q, (snap) => {
-    const data = snap.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    }));
+  const data = snap.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  }));
 
-    setNotifications(data);
-  });
+  data.sort(
+    (a, b) =>
+      (b.createdAt?.seconds || 0) -
+      (a.createdAt?.seconds || 0)
+  );
 
+  // only show unread in UI
+  const unreadOnly = data.filter((n) => !n.isRead);
+
+  // toast logic (still works on all)
+  if (previousNotifications.current.length > 0) {
+    data.forEach((notification) => {
+      const alreadyExists = previousNotifications.current.find(
+        (item) => item.id === notification.id
+      );
+
+      if (!alreadyExists && !notification.isRead) {
+        if (notification.message?.toLowerCase().includes("approved")) {
+          toast.success(notification.message);
+        } else if (notification.message?.toLowerCase().includes("reject")) {
+          toast.error(notification.message);
+        } else {
+          toast.info(notification.message);
+        }
+      }
+    });
+  }
+
+  previousNotifications.current = data;
+
+  // 👇 ONLY UNREAD SHOW
+  setNotifications(unreadOnly);
+});
   return () => unsub();
 }, []);
+
+ const markAsRead = async (id) => {
+  await updateDoc(doc(db, "userNotifications", id), {
+    isRead: true,
+  });
+};
 
   return (
     <div className="min-h-screen flex justify-center items-center px-5 py-10 text-[#651b4d]">
@@ -357,15 +392,21 @@ if (alreadyExists) {
         <div className="mb-4 p-4 border rounded-xl bg-white shadow">
   <h2 className="font-bold mb-2">Notifications 🔔</h2>
 
-  {notifications.length === 0 ? (
-    <p className="text-sm text-gray-500">No notifications</p>
-  ) : (
-    notifications.map((n) => (
-      <div key={n.id} className="p-2 border-b text-sm">
-        {n.message}
-      </div>
-    ))
-  )}
+ {notifications.length === 0 ? (
+  <p className="text-sm text-gray-500">No notifications</p>
+) : (
+  notifications.map((n) => (
+    <div
+      key={n.id}
+      className={`p-2 border-b text-sm cursor-pointer ${
+        n.isRead ? "opacity-60" : "font-bold"
+      }`}
+      onClick={() => markAsRead(n.id)}
+    >
+      {n.message}
+    </div>
+  ))
+)} 
 </div>
         <h2 className="text-3xl font-bold text-center">
           <span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">
