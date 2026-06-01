@@ -100,7 +100,7 @@ function EditTrip() {
   }
 
   return (
-    <div className="sm:px-10 md:px-32 lg:px-56 xl:px-72 px-5 mt-10 text-[#651b4d]">
+    <div className="sm:px-10 md:px-32 lg:px-56 xl:px-72 px-5 mt-10 mb-12 text-[#651b4d]">
 
       <h2 className="font-bold text-4xl mb-2 ">
          <span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">

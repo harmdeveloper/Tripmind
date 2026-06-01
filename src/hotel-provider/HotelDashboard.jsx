@@ -899,6 +899,7 @@ if (loading) {
             className="p-4 rounded-xl bg-white shadow-[0_0_20px_#f2b4d4] border border-[#651b4d]"
           >
             <h3 className="font-bold text-lg">{b.userName}</h3>
+            <h4 className="font-semibold text-sm">{b.userEmail}</h4>
 
             <p className="text-[#651b4d] mt-2">
               📅 ({b.bookingFrom}) - ({b.bookingTo})

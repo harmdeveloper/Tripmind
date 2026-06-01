@@ -3,6 +3,7 @@ import { db } from "@/service/FirebaseConfig";
 import { collection, getDocs } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
 
+
 export default function HotelsPage() {
   const [search, setSearch] = useState("");
   const [cityFilter, setCityFilter] = useState("");
