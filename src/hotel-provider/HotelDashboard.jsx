@@ -387,7 +387,7 @@ const removeRoom = async (id) => {
 
 const updateBookingStatus = async (id, status) => {
   try {
-    // 1. Firestore update
+    
     await updateDoc(doc(db, "bookings", id), {
       status: status,
       updatedAt: new Date(),
@@ -898,14 +898,19 @@ if (loading) {
             key={b.id}
             className="p-4 rounded-xl bg-white shadow-[0_0_20px_#f2b4d4] border border-[#651b4d]"
           >
-            <h3 className="font-bold text-lg">{b.user}</h3>
+            <h3 className="font-bold text-lg">{b.userName}</h3>
 
-            <p className="text-[#651b4d]">
-              📅 {b.dates}
+            <p className="text-[#651b4d] mt-2">
+              📅 ({b.bookingFrom}) - ({b.bookingTo})
             </p>
 
+            <p className="text-[#651b4d] mt-2">
+              🛏 ({b.room}) - $ {b.roomPrice} - ({b.roomType})
+            </p>
+
+
             <p className="mt-2">
-              Status:
+            <b>Status:</b>
               <span
                 className={`ml-2 px-3 py-1 rounded-full text-white text-xs ${badgeColor(
                   b.status
@@ -916,7 +921,7 @@ if (loading) {
             </p>
 
             <p className="mt-2">
-              Payment:
+               <b>Payment:</b>
               <span className="font-semibold text-green-600 ml-1">
                 {b.payment}
               </span>
