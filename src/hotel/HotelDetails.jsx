@@ -180,28 +180,40 @@ const avgRating =
         <h2 className="text-2xl font-bold mb-4"><span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">Available Rooms</span></h2>
 
         <div className="grid md:grid-cols-3 gap-4">
-          {hotel.rooms?.map((room) => (
-            <div
-              key={room.id}
-              className="border-2 border-[#651b4d] rounded-xl p-4 text-[#651b4d] shadow cursor-pointer hover:shadow-[0_0_20px_#f2b4d4] transition"
-            >
-              <h3 className="font-bold text-lg"><span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">{room.name}</span></h3>
+         {hotel.rooms?.map((room) => (
+  <div
+    key={room.id}
+    className="border-2 border-[#651b4d] rounded-xl p-4 text-[#651b4d] shadow cursor-pointer hover:shadow-[0_0_20px_#f2b4d4] transition"
+  >
+    {/* ROOM NAME */}
+    <h3 className="font-bold text-lg">
+      <span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">
+        {room.name}
+      </span>
+    </h3>
 
-              <p className="text-[#ce1891] font-semibold mt-2">
-                ${room.price}
-              </p>
+    {/* ROOM TYPE / CAPACITY */}
+    <p className="text-sm mt-1 text-[#ce1891]">
+     Capacity: <b>{room.capacity}</b>
+    </p>
 
-              <span
-                className={`text-xs px-2 py-1 rounded-full mt-2 inline-block ${
-                  room.available
-                    ? "bg-green-100 text-green-600"
-                    : "bg-red-100 text-red-500"
-                }`}
-              >
-                {room.available ? "Available" : "Not Available"}
-              </span>
-            </div>
-          ))}
+    {/* PRICE */}
+    <p className="text-[#ce1891] font-semibold mt-2">
+      ${room.price}
+    </p>
+
+    {/* STATUS */}
+    <span
+      className={`text-xs px-2 py-1 rounded-full mt-2 inline-block ${
+        room.available
+          ? "bg-green-100 text-green-600"
+          : "bg-red-100 text-red-500"
+      }`}
+    >
+      {room.available ? "Available" : "Not Available"}
+    </span>
+  </div>
+))}
         </div>
       </div>
 

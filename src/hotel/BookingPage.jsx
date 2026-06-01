@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import { db } from "@/service/FirebaseConfig";
 import { doc, getDoc, addDoc, collection } from "firebase/firestore";
 import { toast } from "react-toastify";
+ import { auth } from "@/service/FirebaseConfig";
 
 export default function BookingPage() {
   const { id } = useParams();
@@ -30,15 +31,27 @@ export default function BookingPage() {
       return toast.error("Room not available");
     }
 
-    await addDoc(collection(db, "bookings"), {
-      hotelId: id,
-      room: roomObj,
-      date,
-      status: "pending",
-      payment: "pending",
-    });
+await addDoc(collection(db, "bookings"), {
+  hotelId: id,
+  hotelName: hotel.hotelName,
 
-    toast.success("Booking Created Successfully 🎉");
+  userId: auth.currentUser.uid,
+  userName: auth.currentUser.displayName || "Guest",
+  userEmail: auth.currentUser.email,
+
+  room: roomObj.name,
+  roomPrice: roomObj.price,
+  roomType: roomObj.capacity, // Single/Couple/Family
+
+  bookingDate: date,
+
+  payment: "pending",
+  status: "pending",
+
+  createdAt: new Date(),
+});
+
+    toast.success("Booking Request Submitted Successfully 🎉");
   };
 
   if (!hotel)
@@ -123,7 +136,7 @@ export default function BookingPage() {
             {hotel.rooms?.map((room) => (
               <div
                 key={room.id}
-                className={`p-4 rounded-xl border shadow-md transition hover:shadow-xl cursor-pointer ${
+                className={`p-4 rounded-xl border border-[#651b4d] shadow-[0_0_20px_#f2b4d4] transition hover:shadow-xl cursor-pointer ${
                   selectedRoom === room.name
                     ? "border-green-500 bg-green-50"
                     : "bg-white"

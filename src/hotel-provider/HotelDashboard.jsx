@@ -349,11 +349,12 @@ useEffect(() => {
 
 const addRoom = async () => {
   const newRoom = {
-    id: Date.now(),
-    name: `Room ${(hotelInfo.rooms?.length || 0) + 1}`,
-    price: 100,
-    available: true,
-  };
+  id: Date.now(),
+  name: `Room ${(hotelInfo.rooms?.length || 0) + 1}`,
+  price: 100,
+  capacity: "Single",
+  available: true,
+};
 
   const updated = [...(hotelInfo.rooms || []), newRoom];
 
@@ -384,17 +385,28 @@ const removeRoom = async (id) => {
   toast.success("Deleted");
 };
 
-const updateBookingStatus = (id, status) => {
-  setHotelBookings(
-    (hotelBookings || []).map((booking) =>
-      booking.id === id
-        ? { ...booking, status }
-        : booking
-    )
-  );
+const updateBookingStatus = async (id, status) => {
+  try {
+    // 1. Firestore update
+    await updateDoc(doc(db, "bookings", id), {
+      status: status,
+      updatedAt: new Date(),
+    });
 
-  toast.success(`Booking ${status}`);
+    // 2. Local UI update
+    setHotelBookings((prev) =>
+      prev.map((b) =>
+        b.id === id ? { ...b, status } : b
+      )
+    );
+
+    toast.success(`Booking ${status}`);
+  } catch (error) {
+    console.log(error);
+    toast.error("Permission denied / update failed");
+  }
 };
+
 const totalBookings = hotelBookings.length;
 
 const totalRevenue = hotelBookings
@@ -764,23 +776,76 @@ if (loading) {
           {(hotelInfo.rooms || []).map((room) => (
             <div
   key={room.id}
-  className="p-4 rounded-xl border shadow"
+  className="p-5 rounded-2xl border border-[#651b4d] bg-white shadow-[0_0_15px_#f2b4d4] hover:shadow-[0_0_25px_#f2b4d4] transition"
 >
-  <h3 className="font-bold">
-    {room.name}
+
+  <div className="flex justify-between items-center mb-3">
+  <h3 className="text-lg font-bold text-[#651b4d]">
+    🛏 {room.name}
   </h3>
+
+  <span
+    className={`px-3 py-1 rounded-full text-white text-xs ${
+      room.available ? "bg-green-500" : "bg-red-500"
+    }`}
+  >
+    {room.available ? "Available" : "Unavailable"}
+  </span>
+</div>
+   
+  <div className="mb-3">
+  <p className="text-sm font-semibold text-[#651b4d] mb-1">
+    💰 Room Price
+  </p>
 
   <Input
     type="number"
     value={room.price}
-    onChange={(e)=>
+    onChange={(e) =>
       updateRoomPrice(
         room.id,
         Number(e.target.value)
       )
     }
-    className="mt-2"
   />
+</div>
+
+ <div className="mb-3">
+  <p className="text-sm font-semibold text-[#651b4d] mb-1">
+    👥 Room Capacity
+  </p>
+
+  <select
+    value={room.capacity}
+    onChange={async (e) => {
+  const newCapacity = e.target.value;
+
+  const updatedRooms = hotelInfo.rooms.map((r) =>
+    r.id === room.id
+      ? { ...r, capacity: newCapacity }
+      : r
+  );
+  
+  setHotelInfo((prev) => ({
+    ...prev,
+    rooms: updatedRooms,
+  }));
+
+ 
+  await updateDoc(doc(db, "hotelProviders", hotelInfo.id), {
+    rooms: updatedRooms,
+  });
+
+  toast.success("Capacity updated");
+}}
+    className="border border-[#651b4d] p-2 cursor-pointer rounded w-full"
+  >
+    <option value="Capacity">Select Capacity</option>
+    <option value="Single">Single</option>
+    <option value="Couple">Couple</option>
+    <option value="Family">Family</option>
+  </select>
+</div>
 
   <p className="mt-2">
     Status:
