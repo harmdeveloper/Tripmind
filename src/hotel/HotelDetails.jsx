@@ -198,8 +198,8 @@ const avgRating =
     </p>
 
     {/* PRICE */}
-    <p className="text-[#ce1891] font-semibold mt-2">
-      ${room.price}
+    <p className="text-sm text-[#ce1891] mt-2">
+     Price: <b>${room.price}</b> 
     </p>
 
     {/* STATUS */}
