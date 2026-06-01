@@ -368,15 +368,6 @@ useEffect(() => {
         if (change.type === "added") {
           const data = change.doc.data();
 
-          // duplicate toast prevent
-          // if (!shownNotifications.includes(change.doc.id)) {
-          //   toast.info(`🏨 ${data.message}`);
-
-          //   setShownNotifications((prev) => [
-          //     ...prev,
-          //     change.doc.id,
-          //   ]);
-          // }
            if (!shownNotifications.includes(change.doc.id)) {
         toast.info(`🏨 ${data.message}`);
 
@@ -392,8 +383,6 @@ useEffect(() => {
 
   return () => unsubscribe();
 }, [user, shownNotifications]);
-
-
 
   return (
     // fixed top-0 left-0 w-full z-50 for fixed header
@@ -465,6 +454,18 @@ useEffect(() => {
     </NavLink>
   </li>
 )}
+       {(!user?.role || !["admin", "provider"].includes(user?.role?.toLowerCase())) && (
+  <li>
+    <NavLink
+      to="/hotels"
+      className={({ isActive }) =>
+        isActive ? activeClass : "text-[#651b4d] font-semibold"
+      }
+    >
+      Hotels
+    </NavLink>
+  </li>
+)}
         <li>
           <NavLink
             to="/contact"
@@ -497,6 +498,42 @@ useEffect(() => {
           >
             Create Trip
           </NavLink>
+          {user?.role === "admin" && (
+            <NavLink
+              to="/admin"
+              onClick={() => setMenuOpen(false)}
+              className="text-[#651b4d] font-semibold border-2 rounded-full p-2  border-[#651b4d]"
+            > 
+              Admin Panel
+            </NavLink>
+          )}
+          {user?.role === "provider" && (
+            <NavLink
+              to="/hotel-dashboard"
+              onClick={() => setMenuOpen(false)}
+              className="text-[#651b4d] font-semibold border-2 rounded-full p-2  border-[#651b4d]"
+            > 
+              Hotel Dashboard
+            </NavLink>
+          )}
+          {(!user?.role || user?.role?.toLowerCase() === "user") && ( 
+            <NavLink
+              to="/hotel-provider"
+              onClick={() => setMenuOpen(false)}
+              className="text-[#651b4d] font-semibold border-2 rounded-full p-2  border-[#651b4d]"
+            > 
+              Provider
+            </NavLink>
+          )}
+          {(!user?.role || !["admin", "provider"].includes(user?.role?.toLowerCase())) && ( 
+            <NavLink
+              to="/hotels"
+              onClick={() => setMenuOpen(false)}
+              className="text-[#651b4d] font-semibold border-2 rounded-full p-2  border-[#651b4d]"
+            > 
+              Hotels
+            </NavLink>
+          )}
           <NavLink
             to="/contact"
             onClick={() => setMenuOpen(false)}

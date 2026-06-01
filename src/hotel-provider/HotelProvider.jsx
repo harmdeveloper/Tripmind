@@ -39,7 +39,7 @@ function HotelProvider() {
     paymentMethod: "",
     services: [],
   });
-  const [showPassword, setShowPassword] = useState(false);
+  // const [showPassword, setShowPassword] = useState(false);
   const [images, setImages] = useState([]);
   const [cnic, setCnic] = useState(null);
   const [errors, setErrors] = useState({});
@@ -108,10 +108,10 @@ const previousNotifications = useRef([]);
       isValid = false;
     }
 
-    if (hotelData.password.length < 8) {
-      tempErrors.password = "Password must be 8+ characters";
-      isValid = false;
-    }
+    // if (hotelData.password.length < 8) {
+    //   tempErrors.password = "Password must be 8+ characters";
+    //   isValid = false;
+    // }
 
     if (!hotelData.address) {
       tempErrors.address = "Address required";
@@ -171,6 +171,7 @@ const previousNotifications = useRef([]);
   };
 
   const handleSubmit = async () => {
+    
   const currentUser = JSON.parse(localStorage.getItem("user"));
   if (!currentUser || !currentUser.uid) {
     toast.error("⚠️ Please login first to become a hotel partner");
@@ -331,6 +332,13 @@ if (alreadyExists) {
 
 useEffect(() => {
   const currentUser = JSON.parse(localStorage.getItem("user"));
+  if (currentUser) {
+    setHotelData((prev) => ({
+      ...prev,
+      email: currentUser.email || "",
+      password: currentUser.password || "",
+    }));
+  }
   if (!currentUser?.uid) return;
 
   const q = query(
@@ -386,9 +394,10 @@ useEffect(() => {
   });
 };
 
+
   return (
-    <div className="min-h-screen flex justify-center items-center px-5 py-10 text-[#651b4d]">
-      <div className="w-full max-w-2xl border-2 border-[#651b4d] p-8 rounded-2xl shadow-lg">
+    <div className="min-h-screen flex justify-center items-center px-5 py-10 shadow-[0_0_20px_#f2b4d4] text-[#651b4d]">
+      <div className="w-full max-w-2xl border-2 border-[#651b4d] p-8 rounded-2xl shadow-[0_0_20px_#f2b4d4]">
         <div className="mb-4 p-4 border rounded-xl bg-white shadow">
   <h2 className="font-bold mb-2">Notifications 🔔</h2>
 
@@ -455,7 +464,13 @@ useEffect(() => {
           </div>
 
           <div>
-            <Input name="email"  placeholder="Email" onChange={handleChange} />
+            <Input
+  name="email"
+  placeholder="Email"
+  value={hotelData.email}
+  disabled
+  className="bg-gray-100 cursor-not-allowed"
+/>
             {errors.email && (
               <p className="text-red-500 text-xs">{errors.email}</p>
             )}
@@ -468,14 +483,15 @@ useEffect(() => {
             )}
           </div>
 
-          <div className="relative">
+          {/* <div className="relative">
             <Input
-              name="password"
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              onChange={handleChange}
-              className="mt-2 pr-10 text-[#651b4d]"
-            />
+  name="password"
+  type={showPassword ? "text" : "password"}
+  placeholder="Password"
+  value={hotelData.password}
+  disabled
+  className="bg-gray-100 cursor-not-allowed pr-10"
+/>
             {errors.password && (
               <p className="text-red-500 text-xs">{errors.password}</p>
             )}
@@ -485,7 +501,7 @@ useEffect(() => {
             >
               {showPassword ? <FaEyeSlash /> : <FaEye />}
             </span>
-          </div>
+          </div> */}
         </div>
 
         {/*  DETAILS*/}

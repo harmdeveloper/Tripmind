@@ -24,6 +24,9 @@ import Analytics from './admin/Analytics.jsx'
 import Reports from './admin/Reports.jsx'
 import HotelDashboard from './hotel-provider/HotelDashboard.jsx'
 import AdminLayout from './admin/AdminLayout.jsx'
+import HotelsPage from './hotel/HotelsPage.jsx'
+import HotelDetails from './hotel/HotelDetails.jsx'
+import BookingPage from './hotel/BookingPage.jsx'
 
 
 
@@ -51,8 +54,10 @@ const router = createBrowserRouter([
     { path: "providers", element: <Providers /> },
     { path: "analytics", element: <Analytics /> },
     { path: "reports", element: <Reports /> },],},
-      {path: "hotel-dashboard",element: ( <ProtectedRoute role="provider"><HotelDashboard /></ProtectedRoute>),}
-
+      {path: "hotel-dashboard",element: ( <ProtectedRoute role="provider"><HotelDashboard /></ProtectedRoute>),},
+      { path:"hotels" ,element : ( <ProtectedRoute role="provider"><HotelsPage /></ProtectedRoute>), },
+      { path:"hotel/:id", element :<HotelDetails /> },
+      { path:"booking/:id", element:<BookingPage /> },
     ],
   },
 ])
