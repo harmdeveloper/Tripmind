@@ -52,16 +52,6 @@ const [reviews, setReviews] = useState([]);
 
 const submitReview = async () => {
   const user = auth.currentUser;
-  if (!auth.currentUser || !auth.currentUser.emailVerified) {
-  return toast.error("Please login first or verify your email");
-}
-
-  if (!user) {
-    return toast.error("Please login first");
-  }
-  if (!auth.currentUser?.uid) {
-  return toast.error("Session expired, login again");
-}
 
   if (!rating || !comment) {
     return toast.error("Please add rating & comment");
@@ -101,7 +91,7 @@ const avgRating =
 
   return (
     <div className="bg-white mt-4 mb-4 min-h-screen p-6 md:p-10 text-[#651b4d]">
-<h1 className="text-center text-4xl font-bold mb-6"><span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">Hotel Details</span></h1>
+{/* <h1 className="text-center text-4xl font-bold mb-6"><span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">Hotel Details</span></h1> */}
       {/* HERO SECTION */}
       <div className="grid md:grid-cols-3 gap-6">
 

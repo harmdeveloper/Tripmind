@@ -55,7 +55,7 @@ const router = createBrowserRouter([
     { path: "analytics", element: <Analytics /> },
     { path: "reports", element: <Reports /> },],},
       {path: "hotel-dashboard",element: ( <ProtectedRoute role="provider"><HotelDashboard /></ProtectedRoute>),},
-      { path:"hotels" ,element : ( <ProtectedRoute role="provider"><HotelsPage /></ProtectedRoute>), },
+      { path:"hotels" ,element : ( <ProtectedRoute role="user"><HotelsPage /></ProtectedRoute>), },
       { path:"hotel/:id", element :<HotelDetails /> },
       { path:"booking/:id", element:<BookingPage /> },
     ],
