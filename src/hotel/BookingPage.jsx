@@ -255,22 +255,41 @@ export default function BookingPage() {
             ))}
 
             {/*Transport */}
+         <Link to="/transport">
+  <div className="mt-6 p-4 rounded-2xl border border-[#651b4d] shadow-[0_0_20px_#f2b4d4] cursor-pointer animate__animated animate__fadeInUp animate__infinite animate__slower">
+<h3 className="font-semibold text-2xl">
+          <span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">
+            Need Transportation ?
+          </span>
+        </h3>
+    <div className="flex flex-col md:flex-row  ">
+      <div className="flex-1 w-[70%]">
+  
+        <p className="mt-3  text-[#651b4d]">
+          <b>Book a Ride </b> to your destination.
+          <br />
+          We have integrated with top ride-hailing services to provide you
+          with the best transportation options. <br />
+          Simply enter your pickup location and destination, and choose your
+          preferred service to get started.
+        </p>
+      </div>
+      <div className="flex w-[30%] justify-center">
+        <img
+          src="/src/assets/tourist.png"
+          alt="Transport"
+          className="w-56 md:w-72 object-cover"
+        />
+      </div>
+    </div>
 
-            <div className="mt-6 p-4 rounded-2xl border border-[#651b4d]  shadow-[0_0_20px_#f2b4d4]  cursor-pointer animate__animated animate__fadeInUp animate__infinite animate__slower block ">
-  <h3 className="font-semibold text-2xl">
-     <span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">   Need Transportation ?</span>
-  </h3>
-
-  <p className=" mt-2 text-[#651b4d]">
-    Book a Ride to your destination.
-  </p>
-
-  <Link to="/transport">
-    <button  className="w-full cursor-pointer mt-6 bg-linear-to-r from-[#651b4d] to-[#fa1fb1] text-white py-3 rounded-xl font-semibold hover:border-2 border-[#641b4d] transition">
+    {/* Button Bottom */}
+    <button className="w-full cursor-pointer mt-6 bg-linear-to-r from-[#651b4d] to-[#fa1fb1] text-white py-3 rounded-xl font-semibold hover:border-2 border-[#641b4d] transition">
       Find Ride
     </button>
-  </Link>
-</div>
+
+  </div>
+</Link>
 
           </div>
 

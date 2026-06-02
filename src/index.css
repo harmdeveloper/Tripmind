@@ -1,4 +1,6 @@
+@import "leaflet/dist/leaflet.css";
 @import "tailwindcss";
+
 
 .Toastify__toast {
   color: #651b4d !important;
