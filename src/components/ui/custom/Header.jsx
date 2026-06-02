@@ -25,7 +25,15 @@ import {
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
 } from "firebase/auth";
-import { collection, getDoc, query, where,onSnapshot ,doc, setDoc } from "firebase/firestore";
+import {
+  collection,
+  getDoc,
+  query,
+  where,
+  onSnapshot,
+  doc,
+  setDoc,
+} from "firebase/firestore";
 import { toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { Input } from "@/components/ui/input";
@@ -348,41 +356,44 @@ const Header = () => {
   };
 
   //
-const [notificationCount, setNotificationCount] = useState(0);
-const [shownNotifications, setShownNotifications] = useState([]);
+  const [notificationCount, setNotificationCount] = useState(0);
+  const [shownNotifications, setShownNotifications] = useState([]);
 
-useEffect(() => {
-  if (user?.role !== "admin") return;
+  useEffect(() => {
+    if (user?.role !== "admin") return;
 
-  const q = query(
-    collection(db, "adminNotifications"),
-    where("isRead", "==", false)
-  );
+    const q = query(
+      collection(db, "adminNotifications"),
+      where("isRead", "==", false),
+    );
 
-  const unsubscribe = onSnapshot(
-    q,
-    (snapshot) => {
-      setNotificationCount(snapshot.size);
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        setNotificationCount(snapshot.size);
 
-      snapshot.docChanges().forEach((change) => {
-        if (change.type === "added") {
-          const data = change.doc.data();
+        snapshot.docChanges().forEach((change) => {
+          if (change.type === "added") {
+            const data = change.doc.data();
 
-           if (!shownNotifications.includes(change.doc.id)) {
-        toast.info(`🏨 ${data.message}`);
+            if (!shownNotifications.includes(change.doc.id)) {
+              toast.info(`🏨 ${data.message}`);
 
-        const updated = [...shownNotifications, change.doc.id];
-        setShownNotifications(updated);
-        localStorage.setItem("shownNotifications", JSON.stringify(updated));
-      }
-        }
-      });
-    },
-    (error) => console.error("Notification error:", error)
-  );
+              const updated = [...shownNotifications, change.doc.id];
+              setShownNotifications(updated);
+              localStorage.setItem(
+                "shownNotifications",
+                JSON.stringify(updated),
+              );
+            }
+          }
+        });
+      },
+      (error) => console.error("Notification error:", error),
+    );
 
-  return () => unsubscribe();
-}, [user, shownNotifications]);
+    return () => unsubscribe();
+  }, [user, shownNotifications]);
 
   return (
     // fixed top-0 left-0 w-full z-50 for fixed header
@@ -442,30 +453,44 @@ useEffect(() => {
             </NavLink>
           </li>
         )}
-       {(!user?.role || user?.role?.toLowerCase() === "user") && (
-  <li>
-    <NavLink
-      to="/hotel-provider"
-      className={({ isActive }) =>
-        isActive ? activeClass : "text-[#651b4d] font-semibold"
-      }
-    >
-      Provider
-    </NavLink>
-  </li>
-)}
-       {(!user?.role || !["admin", "provider"].includes(user?.role?.toLowerCase())) && (
-  <li>
-    <NavLink
-      to="/hotels"
-      className={({ isActive }) =>
-        isActive ? activeClass : "text-[#651b4d] font-semibold"
-      }
-    >
-      Hotels
-    </NavLink>
-  </li>
-)}
+        {(!user?.role || user?.role?.toLowerCase() === "user") && (
+          <li>
+            <NavLink
+              to="/hotel-provider"
+              className={({ isActive }) =>
+                isActive ? activeClass : "text-[#651b4d] font-semibold"
+              }
+            >
+              Provider
+            </NavLink>
+          </li>
+        )}
+        {(!user?.role ||
+          !["admin", "provider"].includes(user?.role?.toLowerCase())) && (
+          <>
+            <li>
+              <NavLink
+                to="/hotels"
+                className={({ isActive }) =>
+                  isActive ? activeClass : "text-[#651b4d] font-semibold"
+                }
+              >
+                Hotels
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/transport"
+                className={({ isActive }) =>
+                  isActive ? activeClass : "text-[#651b4d] font-semibold"
+                }
+              >
+                Transport
+              </NavLink>
+            </li>
+          </>
+        )}
         <li>
           <NavLink
             to="/contact"
@@ -503,7 +528,7 @@ useEffect(() => {
               to="/admin"
               onClick={() => setMenuOpen(false)}
               className="text-[#651b4d] font-semibold border-2 rounded-full p-2  border-[#651b4d]"
-            > 
+            >
               Admin Panel
             </NavLink>
           )}
@@ -512,26 +537,37 @@ useEffect(() => {
               to="/hotel-dashboard"
               onClick={() => setMenuOpen(false)}
               className="text-[#651b4d] font-semibold border-2 rounded-full p-2  border-[#651b4d]"
-            > 
+            >
               Hotel Dashboard
             </NavLink>
           )}
-          {(!user?.role || user?.role?.toLowerCase() === "user") && ( 
+          {(!user?.role || user?.role?.toLowerCase() === "user") && (
             <NavLink
               to="/hotel-provider"
               onClick={() => setMenuOpen(false)}
               className="text-[#651b4d] font-semibold border-2 rounded-full p-2  border-[#651b4d]"
-            > 
+            >
               Provider
             </NavLink>
           )}
-          {(!user?.role || !["admin", "provider"].includes(user?.role?.toLowerCase())) && ( 
+          {(!user?.role ||
+            !["admin", "provider"].includes(user?.role?.toLowerCase())) && (
             <NavLink
               to="/hotels"
               onClick={() => setMenuOpen(false)}
               className="text-[#651b4d] font-semibold border-2 rounded-full p-2  border-[#651b4d]"
-            > 
+            >
               Hotels
+            </NavLink>
+          )}
+          {(!user?.role ||
+            !["admin", "provider"].includes(user?.role?.toLowerCase())) && (
+            <NavLink
+              to="/transport"
+              onClick={() => setMenuOpen(false)}
+              className="text-[#651b4d] font-semibold border-2 rounded-full p-2 border-[#651b4d]"
+            >
+              Transport
             </NavLink>
           )}
           <NavLink
@@ -553,17 +589,16 @@ useEffect(() => {
       {user ? (
         <div className="flex items-center gap-4">
           {user?.role === "admin" && (
-              <NavLink to="/admin/requests">
-        <div className="relative text-3xl cursor-pointer">
-  🔔
-
-  {notificationCount > 0 && (
-    <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-md">
-      {notificationCount}
-    </div>
-  )}
-</div>
-</NavLink>
+            <NavLink to="/admin/requests">
+              <div className="relative text-3xl cursor-pointer">
+                🔔
+                {notificationCount > 0 && (
+                  <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-md">
+                    {notificationCount}
+                  </div>
+                )}
+              </div>
+            </NavLink>
           )}
           <div className="hidden md:flex items-center gap-3">
             <NavLink to="/my-trips">

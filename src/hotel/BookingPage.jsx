@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { db, auth } from "@/service/FirebaseConfig";
 import {
   doc,
@@ -136,7 +136,6 @@ export default function BookingPage() {
               <span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">Book Your Stay</span>
             </h2>
 
-            {/* USER NAME */}
             <label className="text-sm font-medium">
               Your Name
             </label>
@@ -148,7 +147,6 @@ export default function BookingPage() {
               onChange={(e) => setUserName(e.target.value)}
             />
 
-            {/* DATE FROM */}
             <label className="text-sm  font-medium mt-4 block">
               From Date
             </label>
@@ -158,7 +156,6 @@ export default function BookingPage() {
               onChange={(e) => setFromDate(e.target.value)}
             />
 
-            {/* DATE TO */}
             <label className="text-sm  font-medium mt-4 block">
               To Date
             </label>
@@ -168,7 +165,6 @@ export default function BookingPage() {
               onChange={(e) => setToDate(e.target.value)}
             />
 
-            {/* ROOM */}
             <label className="text-sm  font-medium mt-4 block">
               Select Room
             </label>
@@ -185,7 +181,6 @@ export default function BookingPage() {
               ))}
             </select>
 
-            {/* PAYMENT */}
             <label className="text-sm font-medium mt-4 block">
               Payment Option
             </label>
@@ -201,7 +196,6 @@ export default function BookingPage() {
               <option value="later">Pay Later</option>
             </select>
 
-            {/* BUTTON */}
             <button
               onClick={bookNow}
               className="w-full cursor-pointer mt-6 bg-linear-to-r from-[#651b4d] to-[#fa1fb1] text-white py-3 rounded-xl font-semibold hover:border-2 border-[#641b4d] transition"
@@ -210,8 +204,9 @@ export default function BookingPage() {
             </button>
           </div>
 
-          {/* ROOMS */}
+          {/* ROOMS*/}
           <div className="space-y-4">
+
             <h2 className="text-2xl font-semibold">
                <span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent"> Available Rooms</span>
             </h2>
@@ -222,7 +217,7 @@ export default function BookingPage() {
                 onClick={() =>
                   setSelectedRoom(room.name)
                 }
-                className={`p-4 rounded-xl border shadow-[0_0_20px_#f2b4d4] cursor-pointer ${
+                className={`p-4 rounded-xl border border-[#651b4d] shadow-[0_0_20px_#f2b4d4] cursor-pointer ${
                   selectedRoom === room.name
                     ? "border-green-500 bg-green-50"
                     : "bg-white"
@@ -258,7 +253,28 @@ export default function BookingPage() {
                 </p>
               </div>
             ))}
+
+            {/*Transport */}
+
+            <div className="mt-6 p-4 rounded-2xl border border-[#651b4d]  shadow-[0_0_20px_#f2b4d4]  cursor-pointer animate__animated animate__fadeInUp animate__infinite animate__slower block ">
+  <h3 className="font-semibold text-2xl">
+     <span className="bg-linear-to-r from-[#651b4d] to-[#fa1fb1] bg-clip-text text-transparent">   Need Transportation ?</span>
+  </h3>
+
+  <p className=" mt-2 text-[#651b4d]">
+    Book a Ride to your destination.
+  </p>
+
+  <Link to="/transport">
+    <button  className="w-full cursor-pointer mt-6 bg-linear-to-r from-[#651b4d] to-[#fa1fb1] text-white py-3 rounded-xl font-semibold hover:border-2 border-[#641b4d] transition">
+      Find Ride
+    </button>
+  </Link>
+</div>
+
           </div>
+
+
         </div>
       </div>
     </div>

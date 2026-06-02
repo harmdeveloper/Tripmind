@@ -27,6 +27,7 @@ import AdminLayout from './admin/AdminLayout.jsx'
 import HotelsPage from './hotel/HotelsPage.jsx'
 import HotelDetails from './hotel/HotelDetails.jsx'
 import BookingPage from './hotel/BookingPage.jsx'
+import TransportPage from './transport/TransportPage.jsx'
 
 
 
@@ -58,6 +59,7 @@ const router = createBrowserRouter([
       { path:"hotels" ,element : ( <ProtectedRoute role="user"><HotelsPage /></ProtectedRoute>), },
       { path:"hotel/:id", element :<HotelDetails /> },
       { path:"booking/:id", element:<BookingPage /> },
+      { path: "transport", element: ( <ProtectedRoute role="user"><TransportPage /></ProtectedRoute>), }
     ],
   },
 ])
