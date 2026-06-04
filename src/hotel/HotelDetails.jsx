@@ -96,6 +96,11 @@ export default function HotelDetails() {
     fetchHotel();
   }, []);
 
+  const mapSrc =
+  hotel.mapLocation?.includes("embed")
+    ? hotel.mapLocation
+    : `https://www.google.com/maps?q=${hotel.city}&output=embed`;
+
   if (!hotel) {
     return (
       <div className="h-screen flex items-center justify-center text-[#651b4d]">
@@ -135,12 +140,7 @@ export default function HotelDetails() {
 
           {/* MAP */}
           <div className="mt-5 rounded-xl overflow-hidden border-2 border-[#651b4d] cursor-pointer hover:shadow-[0_0_20px_#f2b4d4]">
-            <iframe
-              width="100%"
-              height="200"
-              loading="lazy"
-              src={`https://www.google.com/maps?q=${hotel.city}&output=embed`}
-            />
+            <iframe width="100%" height="200" loading="lazy" src={mapSrc} />
           </div>
         </div>
 

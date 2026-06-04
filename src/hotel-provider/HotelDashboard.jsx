@@ -653,6 +653,12 @@ if (loading) {
         onChange={(e) => updateHotelField("phone", e.target.value)}
         placeholder="Phone"
       />
+      <label className="font-medium">Map:</label>
+      <Input
+        value={hotelInfo.mapLocation}
+        onChange={(e) => updateHotelField("mapLocation", e.target.value)}
+        placeholder="Map URL"
+      />
       <label className="font-medium">Description</label>
       <Textarea
         value={hotelInfo.description}
