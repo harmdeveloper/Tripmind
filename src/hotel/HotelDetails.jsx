@@ -126,7 +126,7 @@ export default function HotelDetails() {
                 key={i}
                 src={img}
                 onClick={() => setSelectedImage(img)}
-                className={`h-24 w-full object-contain border-2 cursor-pointer rounded-lg transition hover:scale-105 hover:shadow-[0_0_20px_#f2b4d4]
+                className={`h-24 w-full object-cover border-2 cursor-pointer rounded-lg transition hover:scale-105 hover:shadow-[0_0_20px_#f2b4d4]
       ${selectedImage === img ? "border-[#fa1fb1]" : "border-[#651b4d]"}
     `}
               />
