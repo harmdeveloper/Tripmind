@@ -122,7 +122,7 @@ export default function HotelsPage() {
           >
             
             {/* IMAGE */}
-            <div className="relative rounded-2xl  border border-[#651b4d] m-3">
+            <div className="relative rounded-2xl  border-2 border-[#651b4d] m-3">
               <img
                 src={hotel.images?.[0]}
                 className="w-full h-48 object-cover rounded-2xl "

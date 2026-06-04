@@ -124,6 +124,11 @@ export default function BookingPage() {
           <p className="mt-3 text-sm">
             {hotel.description}
           </p>
+
+         <p className="mt-3 text-sm">
+          <b>Contact us: </b> {hotel.phone}
+          </p>
+            
         </div>
 
         {/* BOOKING SECTION */}
