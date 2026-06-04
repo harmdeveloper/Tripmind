@@ -653,6 +653,19 @@ if (loading) {
         onChange={(e) => updateHotelField("phone", e.target.value)}
         placeholder="Phone"
       />
+       <label className="font-medium">Phone</label>
+      <Input
+        value={hotelInfo.phone}
+        onChange={(e) => updateHotelField("phone", e.target.value)}
+        placeholder="Phone"
+      />
+       <label className="font-medium">Price per night</label>
+      <Input
+        value={hotelInfo.pricePerNight}
+        onChange={(e) => updateHotelField("pricePerNight", e.target.value)}
+        placeholder="Price per night"
+      />
+
       <label className="font-medium">Description</label>
       <Textarea
         value={hotelInfo.description}

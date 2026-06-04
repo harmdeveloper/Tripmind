@@ -482,26 +482,6 @@ useEffect(() => {
               <p className="text-red-500 text-xs">{errors.phone}</p>
             )}
           </div>
-
-          {/* <div className="relative">
-            <Input
-  name="password"
-  type={showPassword ? "text" : "password"}
-  placeholder="Password"
-  value={hotelData.password}
-  disabled
-  className="bg-gray-100 cursor-not-allowed pr-10"
-/>
-            {errors.password && (
-              <p className="text-red-500 text-xs">{errors.password}</p>
-            )}
-            <span
-              className="absolute right-3 top-1/2 -translate-y-1/3 cursor-pointer text-[#651b4d]"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? <FaEyeSlash /> : <FaEye />}
-            </span>
-          </div> */}
         </div>
 
         {/*  DETAILS*/}
