@@ -181,7 +181,7 @@ export default function BookingPage() {
               {hotel.rooms?.map((room) => (
                 <option key={room.id} value={room.name}>
                   
-                  {room.name} -{room.capacity} - ${room.price}
+                  {room.name} - Capacity: {room.capacity} - ${room.price}
                 </option>
               ))}
             </select>

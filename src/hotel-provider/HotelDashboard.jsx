@@ -915,7 +915,7 @@ if (loading) {
             </p>
 
             <p className="text-[#651b4d] mt-2">
-              🛏 ({b.room}) - $ {b.roomPrice} - ({b.roomType})
+              🛏 ({b.room}) - $ {b.roomPrice} - Capacity: ({b.roomType})
             </p>
 
 
