@@ -352,7 +352,7 @@ const addRoom = async () => {
   id: Date.now(),
   name: `Room ${(hotelInfo.rooms?.length || 0) + 1}`,
   price: 100,
-  capacity: "Single",
+  capacity: "1",
   available: true,
 };
 
@@ -841,9 +841,16 @@ if (loading) {
     className="border border-[#651b4d] p-2 cursor-pointer rounded w-full"
   >
     <option value="Capacity">Select Capacity</option>
-    <option value="Single">Single</option>
-    <option value="Couple">Couple</option>
-    <option value="Family">Family</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+    <option value="7">7</option>
+    <option value="8">8</option>
+    <option value="9">9</option>
+    <option value="10">10</option>
   </select>
 </div>
 

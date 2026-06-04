@@ -34,6 +34,7 @@
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.0",
     "leaflet": "^1.9.4",
+    "leaflet-rotatedmarker": "^0.2.0",
     "leaflet-routing-machine": "^3.2.12",
     "lucide-react": "^0.553.0",
     "mime": "^4.1.0",
