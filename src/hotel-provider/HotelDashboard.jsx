@@ -623,37 +623,37 @@ if (loading) {
 <TabsContent value="hotelInfo">
   <Card className="shadow-[0_0_20px_#f2b4d4]">
     <CardContent className="p-6 grid gap-4">
-
+      <label className="font-medium">Hotel Name </label>
       <Input
         value={hotelInfo.hotelName}
          onChange={(e) => updateHotelField("hotelName", e.target.value)}
         placeholder="Hotel Name"
       />
-
+      <label className="font-medium">City</label>
       <Input
         value={hotelInfo.city}
         onChange={(e) => updateHotelField("city", e.target.value)}
         placeholder="City"
       />
-
+      <label className="font-medium">Country</label>
       <Input
         value={hotelInfo.country}
         onChange={(e) => updateHotelField("country", e.target.value)}
         placeholder="Country"
       />
-
+        <label className="font-medium">Address</label>
       <Input
         value={hotelInfo.address}
          onChange={(e) => updateHotelField("address", e.target.value)}
         placeholder="Address"
       />
-
+      <label className="font-medium">Phone</label>
       <Input
         value={hotelInfo.phone}
         onChange={(e) => updateHotelField("phone", e.target.value)}
         placeholder="Phone"
       />
-
+      <label className="font-medium">Description</label>
       <Textarea
         value={hotelInfo.description}
          onChange={(e) => updateHotelField("description", e.target.value)}
@@ -686,7 +686,7 @@ if (loading) {
               {/* uploaded images */}
           {(hotelInfo.images || []).map((img, index) => (
   <div key={index} className="relative group">
-    <img src={getImageSrc(img)} />
+    <img src={getImageSrc(img)}  className="w-[120px] h-[100px] " />
 
     <button
       onClick={() => removeImage(index)}
@@ -738,7 +738,8 @@ if (loading) {
 
             <label htmlFor="cnic" className="cursor-pointer ">
            <img
-  src={hotelInfo.cnicImage ? getImageSrc(hotelInfo.cnicImage) : assets.upload_area}/>
+  src={hotelInfo.cnicImage ? getImageSrc(hotelInfo.cnicImage) : assets.upload_area}
+   className="w-[120px] h-[100px] "/>
             </label>
             <input
               id="cnic"
@@ -752,7 +753,7 @@ if (loading) {
 
       <Button
         onClick={saveHotelInfo}
-        className="bg-linear-to-r from-[#651b4d] to-[#ce1891]"
+        className="bg-linear-to-r from-[#651b4d] to-[#ce1891] cursor-pointer"
       >
         Update Hotel Information
       </Button>
