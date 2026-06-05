@@ -31,7 +31,7 @@ const Hero = () => {
   }, [api]);
 
   return (
-    <div className="flex flex-col items-center mx-4 sm:mx-8 lg:mx-36 mt-16 pt-8 pb-3 bg-[#fae5e5] rounded-lg shadow-[0_0_5px_#d391b0]">
+    <div className="flex flex-col items-center mx-4 sm:mx-8 lg:mx-36 mt-16 pt-8 pb-3 bg-[#fae5e5] rounded-xl shadow-[0_0_5px_#d391b0]">
 
       <Carousel
         ref={carouselRef}

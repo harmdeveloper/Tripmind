@@ -3,14 +3,14 @@ import { Button } from '../button'
 
 const AppDownload = () => {
   return (
-    <div className="flex justify-center items-center gap-10 relative w-full mt-2.5 mb-12  max-sm:mt-100">
+    <div className="flex justify-center  items-center gap-10 relative w-full mt-2.5 mb-12  max-sm:mt-100">
       
       <img
-        className="shadow-[0_0_15px_#d391b0] object-fit mt-[100px] hidden lg:block lg:w-95 md:block md:w-70 "
+        className="shadow-[0_0_15px_#d391b0] border-2 border-[#651b4d]  rounded-lg object-fit mt-[100px] hidden lg:block lg:w-95 md:block md:w-70 "
         src="/src/assets/App.PNG"alt="app download"/>
 
       {/* Text & Buttons */}
-      <div className="text-center font-medium text-[max(3vw,20px)] mt-[-300px] mb-[100px] ml-[50px] md:mt-[100px] md:mb-[100px] md:ml-[30px]">
+      <div className="text-center  font-medium text-[max(3vw,20px)] mt-[-300px] mb-[100px] ml-[50px] md:mt-[100px] md:mb-[100px] md:ml-[30px]">
         <p className="bg-linear-to-r from-[#651b4d] to-[#ce1891] text-transparent bg-clip-text animate__animated animate__zoomInDown animate__infinite animate__slower">
           For better experience Download <br /> Tripmind
         </p>

@@ -292,7 +292,7 @@ export default function TransportPage() {
 
       <div className="space-y-4 mt-4">
         {/* Pickup */}
-        <div className="text-[#651b4d] font-semibold">
+        <div className="text-[#651b4d]  font-semibold">
           <label htmlFor="pickup">Pickup Location</label>
           <div className="relative mt-1">
             <Input
@@ -307,7 +307,7 @@ export default function TransportPage() {
                 }
               }}
               placeholder="Enter pickup location..."
-              className="border-[#e8c9de] focus:ring-[#651b4d]"
+              className="border border-[#651b4d] shadow-[0_0_20px_#f2b4d4] focus:ring-[#651b4d]"
               autoComplete="off"
             />
             <SuggestionList
@@ -337,7 +337,7 @@ export default function TransportPage() {
                 }
               }}
               placeholder="Where are you going?"
-              className="border-[#e8c9de] focus:ring-[#651b4d]"
+              className="border border-[#651b4d] shadow-[0_0_20px_#f2b4d4] focus:ring-[#651b4d]"
               autoComplete="off"
             />
             <SuggestionList

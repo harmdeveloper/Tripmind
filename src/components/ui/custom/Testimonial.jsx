@@ -87,23 +87,13 @@ setTotalReviews(feedbacks.length);
 }, [testimonialsData]);
 
   return (
-    <div className=" relative w-full  px-4 py-10 mt-15 text-center">  
+    <div className=" relative w-full   px-4 py-10 mt-15 text-center">  
       
       {/* Heading */}
       <h1 className="text-center  font-semibold text-3xl animate__animated animate__zoomIn animate__infinite animate__slower">
        <span className="bg-linear-to-r from-[#651b4d] to-[#ce1891] text-transparent bg-clip-text">Customer Feedback</span> 
       </h1>
-      {/* rating avg */}
-      {/* <div className="mt-3 text-center">
-  <span className="text-yellow-500 text-xl">⭐</span>
-  <span className="font-semibold text-[#651b4d] ml-1">
-    {averageRating} / 5
-  </span>
-  <span className="text-[#651b4d] ml-1">
-    from {totalReviews} travelers
-  </span>
-      </div> */}
-
+    
       {/* Chef Image (Visible only on large screens) */}
       <div className="my-10 justify-end flex">
          <img
@@ -116,7 +106,7 @@ setTotalReviews(feedbacks.length);
      
       {/* Testimonial Card */}
       <div
-        className="w-[200px] h-[50vh] mx-auto mt-20 p-6 text-center rounded-lg shadow-[0_0_15px_#d391b0] bg-[#fae5e5]
+        className="w-[200px] h-[50vh] border-2 border-[#651b4d]  mx-auto mt-20 p-6 text-center rounded-lg shadow-[0_0_15px_#d391b0] bg-[#fae5e5]
         sm:w-[30%] sm:mt-5 max-sm:h-[70vh]" 
       >
         <div
