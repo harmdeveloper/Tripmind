@@ -24,7 +24,7 @@ const Footer = () => {
           <h2 className=" font-bold text-xl  bg-linear-to-r from-[#651b4d] to-[#ce1891] text-transparent bg-clip-text">COMPANY</h2>
           <ul className="space-y-2">
             <a href="/"><li className="cursor-pointer font-semibold transition-transform duration-100 hover:scale-105 ">Home</li></a>
-            <a href="/tutorial"><li className="cursor-pointer font-semibold transition-transform duration-100 hover:scale-105 ">Tutorial</li></a>
+            <a href="/"><li className="cursor-pointer font-semibold transition-transform duration-100 hover:scale-105 ">Tutorial</li></a>
             <a href="/create-trip"><li className="cursor-pointer font-semibold transition-transform duration-100 hover:scale-105 ">Create-trip</li></a>
             <a href="/contact"><li className="cursor-pointer font-semibold transition-transform duration-100 hover:scale-105 ">Contact Us</li></a>
           </ul>
