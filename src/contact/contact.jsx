@@ -124,7 +124,7 @@ useEffect(() => {
 const [rating, setRating] = useState(5);
   
   return (
-    <div className="w-full min-h-screenbg-white flex flex-col items-center p-4">
+    <div className="w-full mb-4 min-h-screenbg-white flex flex-col items-center p-4">
         
         {/* header and intro */}
         <div className="w-full  text-[#651b4d] flex flex-col md:flex-row items-center md:items-start justify-center gap-10">

@@ -10,7 +10,7 @@ const Tutorial = () => {
       </h1>
 
       {/* Paragraph */}
-      <p className="text-[#651b4d] mt-4 md:text-lg mb-8">
+      <p className="bg-linear-to-r from-[#651b4d] to-[#ce1891] text-transparent bg-clip-text mt-4 md:text-lg mb-8">
         This tutorial will help you understand how to use the full website step by step.
         Watch the video below carefully to learn everything easily.
       </p>
@@ -18,10 +18,14 @@ const Tutorial = () => {
       {/* Video */}
       <div className="flex justify-center ">
         <video
+         className="w-full max-w-4xl rounded-xl shadow-[0_0_15px_#d391b0]  border-2 border-[#651b4d] "
           controls
-          className="w-full max-w-4xl rounded-xl shadow-[0_0_5px_#d391b0]  border-2 border-[#651b4d]"
+          autoPlay
+            loop
+        // muted
+         playsInline
         >
-          <source src="/tutorial.mp4" type="video/mp4" />
+          <source src="/src/assets/Tripmind Tutorial.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
       </div>
