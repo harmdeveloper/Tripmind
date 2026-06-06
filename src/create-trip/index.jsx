@@ -82,7 +82,7 @@ function CreateTrip() {
           "🚨 Oops! You've reached your limit of trip generations for today.Come back tomorrow ✨",
         );
       } else {
-        toast.error("🚨 AI request failed, check console.");
+        toast.error("🚨 Server down , please try again later.");
       }
     }
   };

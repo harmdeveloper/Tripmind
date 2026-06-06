@@ -15,7 +15,7 @@ function App() {
    {/* hero section */}
    <Hero/>
    {/* tutorial section */} 
-   <Tutorial/>
+   {/* <Tutorial/> */}
     {/* testimonial section */}
    <TestimonialSlider/>
     {/* app download section */}
