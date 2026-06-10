@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-unused-vars */
 import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { db } from "@/service/FirebaseConfig";
