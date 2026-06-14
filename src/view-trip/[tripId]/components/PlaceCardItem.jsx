@@ -53,7 +53,7 @@ e.target.src="/placeholder.PNG"
 
 <div>
 <h2 className='text-[#b10e7d] font-bold text-lg'>{place?.placeName}</h2>
-<p className='text-[#c04699] text-sm'>{place?.details}</p>
+<p className='text-[#c04699] text-sm'>{place?.details}{place?.placeDetails}</p>
 <h2 className='text-[#b10e7d] text-sm mt-2'><span className="font-semibold">🎟️ Ticket Price: </span>{place?.ticketPricing?.trim() ? place.ticketPricing : "Free"}</h2>
 <h2 className='text-[#b10e7d] text-sm'>🕒 <span className="font-semibold">Time Spent: </span> {place?.timeSpent?.trim() ? place.timeSpent : "No specific time"}</h2>
 <h2 className='text-[#b10e7d] text-sm'>⭐ <span className="font-semibold">Rating: </span>{place?.rating} Stars</h2>

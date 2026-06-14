@@ -19,18 +19,36 @@ useEffect(()=>{
 },[tripId])
 
 //use to fetch tripinformation  from firebase
-    const GetTripData=async()=>{
-        const docRef=doc(db,'Ai-Trips',tripId);
-        const docSnap=await getDoc(docRef);
+   const GetTripData = async () => {
+    const docRef = doc(db, 'Ai-Trips', tripId);
+    const docSnap = await getDoc(docRef);
 
-        if(docSnap.exists()){
-            console.log("Document:",docSnap.data());
-            setTrip(docSnap.data());
-        }else{
-            console.log("No such document!");
-            toast("No trip found!");
-        }
+    if (docSnap.exists()) {
+        const data = docSnap.data();
+        console.log("Document:", data);
+
+        // travelPlan 
+        const travelData = data?.TripData?.travelPlan 
+                        || data?.travelPlan 
+                        || data?.TripData 
+                        || {};
+
+        // hotels normalize(hotels ya hotelOptions)
+        const normalized = {
+            ...data,
+            TripData: {
+                ...travelData,
+                hotels: travelData?.hotels || travelData?.hotelOptions || []
+            }
+        };
+        setTrip(normalized);
+    } else {
+        console.log("No such document!");
+        toast("No trip found!");
     }
+}
+
+
   return (
     <div id="trip-container" className='p-10 md:px-20 lg:px-44 '>
         {/* information section */}
