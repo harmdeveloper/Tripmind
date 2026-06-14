@@ -216,6 +216,7 @@ const [rating, setRating] = useState(5);
               placeholder="E-mail address"
               value={formData.email}
               onChange={handleChange}
+               disabled
               className="w-full border p-2 rounded-md mt-2 hover:shadow-[0_0_15px_#d391b0] hover:border-2"
               required
             />
