@@ -262,6 +262,7 @@ const [rating, setRating] = useState(5);
               name="subject"
               value={formData.subject}
               onChange={handleChange}
+              required
               className="w-full border p-2 rounded-md hover:shadow-[0_0_15px_#d391b0] hover:border-2">
               <option>Review</option>
               <option> Quality</option>
@@ -281,6 +282,7 @@ const [rating, setRating] = useState(5);
               type="text"
               placeholder="Message (max 100 chars)"
               value={formData.message}
+              required
               onChange={handleChange}
               className="w-full border p-2 rounded-md hover:shadow-[0_0_15px_#d391b0] hover:border-2"/>
             <button
