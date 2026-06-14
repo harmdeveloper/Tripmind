@@ -338,7 +338,12 @@ useEffect(() => {
     setHotelBookings(data);
 
     snapshot.docChanges().forEach((change) => {
-      if (change.type === "added") {
+       const booking = change.doc.data();
+
+      if (
+        change.type === "added" &&
+        booking.status === "pending"
+      ) {
         toast.success("🔔 New Booking Received!");
       }
     });
