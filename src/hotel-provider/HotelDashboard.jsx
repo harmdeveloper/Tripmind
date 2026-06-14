@@ -950,6 +950,7 @@ if (loading) {
               </span>
             </p>
 
+   {b.status.toLowerCase() === "pending" && (
             <div className="flex gap-2 mt-4">
               <Button
                 onClick={() =>
@@ -969,6 +970,7 @@ if (loading) {
                 Reject
               </Button>
             </div>
+            )}
           </div>
         ))}
 
