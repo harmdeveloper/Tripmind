@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-
+import { onAuthStateChanged } from "firebase/auth";
 import {
   LineChart,
   Line,
@@ -53,18 +53,9 @@ const [hotelInfo, setHotelInfo] = useState({
   ratingCount: 0 
 });
 
- const fetchHotel = async () => {
+ const fetchHotel = async (user) => {
   try {
     setLoading(true);
-
-    const user = auth.currentUser;
-
-    if (!user) {
-      toast.error("Please login again");
-      setLoading(false);
-      return;
-    }
-
     const q = query(
       collection(db, "hotelProviders"),
       where("uid", "==", user.uid)
@@ -93,7 +84,16 @@ const [hotelInfo, setHotelInfo] = useState({
 };
 
 useEffect(() => {
-  fetchHotel();
+  const unsubscribe = onAuthStateChanged(auth, (user) => {
+    if (user) {
+      fetchHotel(user);
+    } else {
+      setLoading(false);
+      toast.error("Please login again");
+    }
+  });
+
+  return () => unsubscribe();
 }, []);
 
 const getImageSrc = (img) => {
@@ -470,6 +470,31 @@ if (loading) {
   return (
     <div className="h-screen flex items-center justify-center">
       <p>Loading dashboard...</p>
+    </div>
+  );
+}
+
+if (hotelInfo?.status === "banned") {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-white mt-4 p-6">
+      <Card className="w-full max-w-lg shadow-[0_0_20px_#f2b4d4]">
+        <CardContent className="p-8 text-center">
+
+          <div className="text-6xl mb-4">🚫</div>
+
+          <h1 className="text-3xl font-bold text-red-600 mb-3">
+            Account Banned
+          </h1>
+
+          <p className="text-[#96146d] text-lg">
+            Your hotel provider account has been banned by the administrator.
+          </p>
+
+          <p className="text-[#d31396] mt-3">
+            Please contact the admin <b> (ahsaneditz530@gmail.com) </b> <br /> for further information or to appeal this decision.
+          </p>
+        </CardContent>
+      </Card>
     </div>
   );
 }
