@@ -11,7 +11,7 @@ const Tutorial = () => {
 
       {/* Paragraph */}
       <p className="bg-linear-to-r from-[#651b4d] to-[#ce1891] text-transparent bg-clip-text mt-4 md:text-lg mb-8">
-        This tutorial will help you understand how to use the full website step by step.
+        This tutorial will help you to understand how to use the full website step by step.
         Watch the video below carefully to learn everything easily.
       </p>
 
