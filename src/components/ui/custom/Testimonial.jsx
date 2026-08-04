@@ -99,7 +99,7 @@ setTotalReviews(feedbacks.length);
          <img
         src={feedbackMan}
         alt="Customer Feedback"
-        className="absolute w-[250px] xl:mr-102 h-[60vh] hidden md:block md:mr-27.5 lg:block lg:mr-51"
+        className="absolute w-[250px] xl:mr-112 h-[60vh] hidden md:block md:mr-29 lg:block lg:mr-51"
       />
 
       </div>
