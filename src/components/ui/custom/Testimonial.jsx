@@ -4,7 +4,7 @@ import { db } from "@/service/FirebaseConfig";
 import { collection, query, orderBy } from "firebase/firestore";
 import {   onSnapshot } from "firebase/firestore";
 import { limit } from "firebase/firestore";
-
+import feedbackMan from "../../../assets/feedback-man.png";
 
 
 const dummyTestimonials = [
@@ -97,7 +97,7 @@ setTotalReviews(feedbacks.length);
       {/* Chef Image (Visible only on large screens) */}
       <div className="my-10 justify-end flex">
          <img
-        src="/src/assets/feedback-man.png"
+        src={feedbackMan}
         alt="Customer Feedback"
         className="absolute w-[250px] xl:mr-92 h-[60vh] hidden md:block md:mr-27.5 lg:block lg:mr-51"
       />
