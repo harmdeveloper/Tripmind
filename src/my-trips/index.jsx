@@ -3,7 +3,7 @@ import { db } from '@/service/FirebaseConfig';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import React, { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import UserTripCardItem from './components/userTripCardItem';
+import UserTripCardItem from './components/UserTripCardItem';
 
 function MyTrips() {
   const navigate = useNavigate();
