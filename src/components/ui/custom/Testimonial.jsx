@@ -94,7 +94,7 @@ setTotalReviews(feedbacks.length);
        <span className="bg-linear-to-r from-[#651b4d] to-[#ce1891] text-transparent bg-clip-text">Customer Feedback</span> 
       </h1>
     
-      {/* Chef Image (Visible only on large screens) */}
+      {/* Chef Image here (Visible only on large screens) */}
       <div className="my-10 justify-end flex">
          <img
         src={feedbackMan}
