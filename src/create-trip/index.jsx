@@ -7,7 +7,7 @@ import {
   SelectTravelesList,
 } from "@/constants/option";
 import React, { useEffect, useState } from "react";
-import LocationInput from "@/components/ui/locationInput";
+import LocationInput from "@/components/ui/LocationInput";
 import { toast } from "react-toastify";
 import { chatSession } from "@/service/AiModal";
 import { db } from "@/service/FirebaseConfig";
