@@ -3,15 +3,15 @@ import React from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { Link } from "react-router-dom";
 import { Button } from "../button";
-import girl from "../../assets/girl.PNG";
-import boy from "../../assets/boy.PNG";
-import bulb from "../../assets/bulb.PNG";
-import comment from "../../assets/comment.PNG";
-import happy from "../../assets/happy.PNG";
-import statue from "../../assets/statue of liberty.png";
-import badshahi from "../../assets/badshahi mosque.png";
-import eiffel from "../../assets/eiffel tower.png";
-import blueMosque from "../../assets/blue mosque.png";
+import girl from "../../../assets/girl.PNG";
+import boy from "../../../assets/boy.PNG";
+import bulb from "../../../assets/bulb.PNG";
+import comment from "../../../assets/comment.PNG";
+import happy from "../../../assets/happy.PNG";
+import statue from "../../../assets/statue of liberty.png";
+import badshahi from "../../../assets/badshahi mosque.png";
+import eiffel from "../../../assets/eiffel tower.png";
+import blueMosque from "../../../assets/blue mosque.png";
 import {
   Carousel,
   CarouselContent,
