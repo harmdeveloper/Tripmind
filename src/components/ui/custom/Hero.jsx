@@ -118,7 +118,7 @@ const Hero = () => {
         <img className='mt-20 ml-[-30px] w-25 max-sm:w-15 max-sm:mt-5 max-sm:-ml-5 object-contain  animate__animated animate__heartBeat animate__infinite animate__slower block ' src={statue} alt="statue libert " />
         <img className='ml-20 w-25 max-sm:w-15 max-sm:ml-10 object-contain animate__animated animate__heartBeat animate__infinite  animate__slower block ' src={badshahi} alt="badshahi mosque " />
         <img className='ml-55 -mt-20   w-25 max-sm:w-15 max-sm:ml-25 max-sm:-mt-10 object-contain animate__animated animate__heartBeat animate__infinite  animate__slower block' src={eiffel} alt="eiffel tower " />
-        <img className='ml-82 -mt-40 w-25 max-sm:w-15 max-sm:ml-35 max-sm:-mt-20 object-contain animate__animated animate__heartBeat animate__infinite  animate__slower block' src={blue mosque} alt="blue mosque " />
+        <img className='ml-82 -mt-40 w-25 max-sm:w-15 max-sm:ml-35 max-sm:-mt-20 object-contain animate__animated animate__heartBeat animate__infinite  animate__slower block' src={blueMosque} alt="blue mosque " />
               </div>
             </div>
           </CarouselItem>
