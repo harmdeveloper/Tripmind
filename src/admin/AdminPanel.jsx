@@ -1,5 +1,5 @@
 import React from "react";
-
+import adminImage from "../assets/admin ma.PNG";
 
 function AdminPanel () {
 
@@ -18,7 +18,7 @@ function AdminPanel () {
         </ul>
         </div>
         <div className="w-[30%] justify-center items-center">
-          <img className="object-contain " src="/src/assets/admin ma.PNG" alt="Admin Dashboard" />
+          <img className="object-contain " src={adminImage} alt="Admin Dashboard" />
         </div>
       </div>
     </div>
