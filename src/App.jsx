@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import './App.css'
 import "animate.css/animate.min.css";
-import Hero from './components/ui/custom/hero'
+import Hero from './components/ui/custom/Hero'
 import AppDownload from './components/ui/custom/AppDownload';
 import TestimonialSlider from './components/ui/custom/Testimonial';
 import Tutorial from './components/ui/custom/Tutorial';
