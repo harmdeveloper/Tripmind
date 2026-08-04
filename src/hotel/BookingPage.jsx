@@ -10,6 +10,7 @@ import {
   query, where, onSnapshot
 } from "firebase/firestore";
 import { toast } from "react-toastify";
+import tourist from "../assets/tourist.png";
 
 export default function BookingPage() {
   const { id } = useParams();
@@ -281,7 +282,7 @@ export default function BookingPage() {
       </div>
       <div className="flex w-[30%] justify-center">
         <img
-          src="/src/assets/tourist.png"
+          src={tourist}
           alt="Transport"
           className="w-56 md:w-72 object-cover"
         />
