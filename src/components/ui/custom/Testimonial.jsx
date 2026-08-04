@@ -116,7 +116,7 @@ setTotalReviews(feedbacks.length);
           <img
             src={testimonialsData[currentIndex].image}
             alt={testimonialsData[currentIndex].name}
-            className="w-[100px] h-[100px] rounded-full object-cover mx-auto mb-5 text-[#651b4d]  bg-[#fae5e5] border-2 border-[#651b4d]]
+            className="w-[100px] h-[100px] rounded-full object-cover mx-auto mb-5 text-[#651b4d]  bg-[#fae5e5] border-2 border-[#651b4d]
             sm:w-20 sm:h-20 shadow-[0_0_15px_#d391b0]"
           />
 
